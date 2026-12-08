@@ -58,6 +58,7 @@ def work_snack(r,leaves):
     multi=re.search(r"(?<!\d)(\d{1,2})\s*[x×χ]\s*(\d+(?:[.,]\d+)?)\s*(g|gr|γρ|ml)\b",n)
     individual=num(multi[2]) if multi else w
     if t in ("Peanuts","Almonds","Walnuts","Roasted chickpeas","Mixed nuts","Cashews","Pistachios","Hazelnuts","Pumpkin seeds","Sunflower seeds","Trail mix"):
+        if not set(leaves)&{"nuts","peanuts","almonds","walnuts","cashews","pistachios","hazelnuts","pumpkin seeds","sunflower seeds","other snacks","chickpea","mixed nuts"} and r.get("confidence")=="Estimate":return
         if re.search(r"με κελυφ|με φλουδ|αξεφλουδ|in.shell|unshelled|κριτσιν|χαλβα|μπαρ|βουτυρ|σοκολατ|δημητρ|γκρανολ|μουσλι|clusters|granola|muesli|cereal|breadstick|halva|butter",n):return
         serving=min(60,w);storage="Shelf-stable"
     elif t in ("Greek yogurt","Yogurt") and r["unit"]=="g":
@@ -84,6 +85,7 @@ def work_snack(r,leaves):
     # Not plain bread, cheese blocks, grated cheese, spreads, flour,
     # oil, raw oats, cooking pitas, or family-size cartons.
     if serving is None:return
+    if r.get("confidence")=="Estimate" and t not in ("Peanuts","Almonds","Walnuts","Roasted chickpeas","Mixed nuts","Cashews","Pistachios","Hazelnuts","Pumpkin seeds","Sunflower seeds","Trail mix"):return
     p=r["protein"]*serving/100;k=r["kcal"]*serving/100
     # User's bulk: both macros matter per real-world serving.
     if p<8 or k<150:return
@@ -110,7 +112,26 @@ def apply(rows,products,categories):
             # Reject ingredient matches in composite foods rather than crediting
             # the entire pack with the ingredient's nutrition.
             nut_types={"Peanuts","Almonds","Sunflower seeds","Pumpkin seeds","Tahini","Walnuts","Peanut butter"}
-            if r["confidence"]=="Estimate" and r["unit"]=="ml":
+            # The original keyword fallback is only safe if the source
+            # taxonomy corroborates the *whole product* rather than an ingredient.
+            legacy_groups={
+                "Soy mince":{"soy","soy products","legume","meat substitutes","plant-based meat"},
+                "Lentils":{"lentils"},"Split peas":{"fava beans"},
+                "Chickpeas":{"chickpea"},"White beans":{"beans"},"Dry beans":{"beans"},
+                "Oats":{"oats"},"Pasta":{"macarroni","spaghetti","spaghettini","penne","penne rigate","orzo","macaroni","other pastas","linguine","rigatoni","fusillini","farfalle","elbows","ziti","spaghettoni","conchiglie","angel hair","gemelli","manicotti","star-shaped pasta"},
+                "Rice":{"rice","long grain rice","carolina rice","basmati","glutinous rice","brown rice","parboiled rice","arborio","japanese ( sushi) rice","mploy roz","exotic rice"},
+                "Flour":{"flour","all purpose flour","hard flour","soft flour","flour for bread","flour for pies"},
+                "Wheat flour":{"flour","all purpose flour","hard flour","soft flour","flour for bread","flour for pies"},
+                "Peanut butter":{"peanut butter","nuts","jams / honey / spreads"},
+                "Peanuts":{"nuts","peanuts"},"Almonds":{"nuts","almonds"},
+                "Sunflower seeds":{"nuts","sunflower seeds"},"Pumpkin seeds":{"nuts","pumpkin seeds"},
+                "Tahini":{"taxini"},"Roasted chickpeas":{"nuts","other snacks","chickpea"},
+                "Chicken mince":{"fresh poultry"},"Chicken breast":{"fresh poultry"},
+                "Pork mince":{"fresh pork","pork"},"Beef mince":{"fresh beef","beef"}
+            }
+            if r["confidence"]=="Estimate" and not set(leaves)&legacy_groups.get(old,set()):
+                reason="Keyword-only nutrition not supported by product taxonomy"
+            elif r["confidence"]=="Estimate" and r["unit"]=="ml":
                 reason="Dry or solid reference cannot be applied to liquid nutrition"
             elif old in nut_types and (re.search(r"κριτσιν|παξιμαδ|χαλβα|μπαρ|μπισκοτ|σοκολατ|δημητρ|γκρανολ|μουσλι|clusters|granola|muesli|cereal|breadstick|halva|cookie|κρουασαν|croissant|παγωτο",name) or any(x in leaves for x in ("cereal","children's cereal","whole grain cereals","granola","muesli","corn flakes","bar cereals","halva","croissants"))):
                 reason="Nut or seed ingredient mistaken for whole food"
