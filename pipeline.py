@@ -134,6 +134,8 @@ def build(snap=None):
     raw={str(p["id"]):p for p in snap["products"]}
     from shopping_checks import merge as merge_checks
     added,checked=merge_checks(rows,raw)
+    from nutrition_registry import apply as apply_registry
+    stats.update(apply_registry(rows,raw))
     from retailer_merge import merge_retailer
     retail=merge_retailer(rows,raw,STATE)
     stats.update(retail)
