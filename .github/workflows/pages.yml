@@ -7,7 +7,7 @@ on:
       - 'site/**'
       - '.github/workflows/pages.yml'
   workflow_run:
-    workflows: ["Refresh Budget Bulk data"]
+    workflows: ["Refresh Budget Bulk data", "Review nutrition photos"]
     types: [completed]
     branches: [main]
 permissions:
@@ -34,6 +34,7 @@ jobs:
           set -euo pipefail
           git fetch --depth=1 origin refs/heads/data
           git show FETCH_HEAD:products.json > site/products.json
+          if git cat-file -e FETCH_HEAD:ocr-review.json 2>/dev/null; then git show FETCH_HEAD:ocr-review.json > site/ocr-review.json; else echo "{}" > site/ocr-review.json; fi
           python -c 'import json; d=json.load(open("site/products.json")); assert d["rows"] and d["stats"]["ranked_products"] > 0'
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
