@@ -4,7 +4,7 @@ Preserve separate evidence, date, and shop scope; never match fuzzy variants.
 """
 import json,re,datetime,pathlib
 from urllib.parse import urlparse
-from build_data import norm,weight
+from build_data import norm,weight,num
 from ranking_validation import work_snack
 def identity(n,w,u):
     return (re.sub(r"[\W_]+","",norm(n)),round(w or 0,3),u)
@@ -22,6 +22,15 @@ def merge(rows,products):
         assert all(urlparse(e[k]).scheme=="https" for k in ("price_source","label_source"))
         if e["price_date"]:datetime.date.fromisoformat(e["price_date"])
         datetime.date.fromisoformat(e["checked_at"])
+        linked=e.get("evidence_kind")=="barcode_linked"
+        if linked:
+            code=e.get("barcode","")
+            assert re.fullmatch(r"\d{8}|\d{12,14}",code)
+            assert sum(int(x)*(3 if i%2 else 1) for i,x in enumerate(reversed(code)))%10==0
+            assert e["label_source"]=="https://goodcart.gr/p/"+code
+            assert e["price_source"]==e["label_source"]
+            expected=e["price"]/(e["weight"]/1000)
+            assert abs(expected-e["unit_price"])<=.03, "Price/pack mismatch"
         exact=index.get(identity(e["name"],e["weight"],e["unit"]),[])
         pid=exact[0] if len(exact)==1 else "checked:"+e["shop"]+":"+e["id"]
         existing=[r for r in rows if r["id"]==pid and r["shop"]==e["shop"]]
@@ -33,9 +42,9 @@ def merge(rows,products):
         row=dict(id=pid,name=e["name"],type=e["type"],category=e["category"],shop=e["shop"],price=price,
             weight=w,unit=e["unit"],protein=p,kcal=k,protein_eur=round(p*w/100/price,3),
             kcal_eur=round(k*w/100/price,3),cost30=round(30*price/(p*w/100),3) if p else None,
-            confidence="Reviewed label",barcode=None,note="Individually checked listing; price is an indexed observation, not live stock",
+            confidence="Barcode-linked label" if linked else "Reviewed label",barcode=e.get("barcode"),note=("Barcode-linked community label via GoodCart; not independently inspected. " if linked else "Individually checked declaration. ")+"Price is an indexed observation, not live stock",
             discount=discount,price_date=date,price_source=source,price_age_note=e.get("price_age_note") if source else None,checked_at=e["checked_at"],images=[],
-            label_source=e["label_source"],needs_label=False,validation="Product-specific declaration")
+            label_source=e["label_source"],needs_label=False,validation="Barcode-linked product declaration" if linked else "Product-specific declaration")
         work_snack(row,[])
         if row["snack"] and e.get("storage") in ("Keep chilled","Shelf-stable","Shelf-stable unopened","Shelf-stable unopened; refrigerate after opening"):
             row["snack_storage"]=e["storage"]
