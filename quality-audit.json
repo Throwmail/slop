@@ -1,18 +1,22 @@
 {
   "date": "2026-11-18",
-  "generated": "2026-12-08T12:44:15+00:00",
+  "generated": "2026-12-08T12:45:33+00:00",
   "stats": {
     "source_total": 10334,
     "store_products": 7623,
     "food_candidates": 5218,
-    "ranked_products": 1656,
+    "ranked_products": 1620,
     "matched_products": 35,
     "estimated_products": 1634,
-    "unranked_products": 3562,
+    "unranked_products": 3598,
     "reviewed_label_products": 0,
     "photo_review_candidates": 5183,
+    "ranking_exclusions": {
+      "Dry-food nutrition incompatible with frozen vegetables": 14,
+      "Package quantity not independently corroborated by product title": 31
+    },
     "reference_groups": 68,
-    "usda_estimated_products": 1431,
+    "usda_estimated_products": 1409,
     "candidate_review_products": 329,
     "ranked_matched_products": 34,
     "nutrition_database_status": "Loaded",
@@ -60,32 +64,6 @@
       "price_date": "2026-11-18T00:00:00"
     },
     {
-      "name": "ΜΑΡΑΤΑ Αλεύρι για Όλες τις Χρήσεις 1kg",
-      "type": "Flour",
-      "shop": "Sklavenitis",
-      "price": 0.68,
-      "weight": 1000.0,
-      "protein": 11.0,
-      "kcal": 376.0,
-      "protein_eur": 161.765,
-      "kcal_eur": 5529.412,
-      "confidence": "Exact name",
-      "price_date": "2026-11-18T00:00:00"
-    },
-    {
-      "name": "FROZA Φασολάκια Στρογγυλά 1kg",
-      "type": "White beans",
-      "shop": "Sklavenitis",
-      "price": 1.88,
-      "weight": 1000.0,
-      "protein": 22,
-      "kcal": 335,
-      "protein_eur": 117.021,
-      "kcal_eur": 1781.915,
-      "confidence": "Estimate",
-      "price_date": "2026-11-18T00:00:00"
-    },
-    {
       "name": "ΜΑΡΑΤΑ Σπαγγέτι Νο6 500g",
       "type": "Pasta",
       "shop": "Sklavenitis",
@@ -95,45 +73,6 @@
       "kcal": 371.0,
       "protein_eur": 112.414,
       "kcal_eur": 3198.276,
-      "confidence": "USDA estimate",
-      "price_date": "2026-11-18T00:00:00"
-    },
-    {
-      "name": "ΥΦΑΝΤΗΣ Ferrano σαλάμι αέρος 10 φέτες ",
-      "type": "Salami",
-      "shop": "Sklavenitis",
-      "price": 1.56,
-      "weight": 700.0,
-      "protein": 21.75,
-      "kcal": 392.5,
-      "protein_eur": 97.596,
-      "kcal_eur": 1761.218,
-      "confidence": "USDA estimate",
-      "price_date": "2026-11-18T00:00:00"
-    },
-    {
-      "name": "ΜΑΡΑΤΑ Βίδες 500g",
-      "type": "f38c41978a5a46d98e7da68139f1628c",
-      "shop": "Sklavenitis",
-      "price": 0.65,
-      "weight": 500.0,
-      "protein": 12.0,
-      "kcal": 363.0,
-      "protein_eur": 92.308,
-      "kcal_eur": 2792.308,
-      "confidence": "Exact name",
-      "price_date": "2026-11-18T00:00:00"
-    },
-    {
-      "name": "ΜΑΡΑΤΑ Σιμιγδάλι Ψιλό 500g",
-      "type": "Semolina",
-      "shop": "Sklavenitis",
-      "price": 0.75,
-      "weight": 500.0,
-      "protein": 12.68,
-      "kcal": 360.0,
-      "protein_eur": 84.533,
-      "kcal_eur": 2400.0,
       "confidence": "USDA estimate",
       "price_date": "2026-11-18T00:00:00"
     },
@@ -177,32 +116,6 @@
       "price_date": "2026-11-18T00:00:00"
     },
     {
-      "name": "MELISSA Λαζανάκι 500g",
-      "type": "616dfb76efcf4c2b8077cc0b8acdba46",
-      "shop": "Sklavenitis",
-      "price": 0.94,
-      "weight": 500.0,
-      "protein": 12.0,
-      "kcal": 356.0,
-      "protein_eur": 63.83,
-      "kcal_eur": 1893.617,
-      "confidence": "Exact name",
-      "price_date": "2026-11-18T00:00:00"
-    },
-    {
-      "name": "ΣΚΛΑΒΕΝΙΤΗΣ Πλιγούρι Ελληνικό 500g",
-      "type": "Bulgur",
-      "shop": "Sklavenitis",
-      "price": 1.0,
-      "weight": 500.0,
-      "protein": 12.29,
-      "kcal": 342.0,
-      "protein_eur": 61.45,
-      "kcal_eur": 1710.0,
-      "confidence": "USDA estimate",
-      "price_date": "2026-11-18T00:00:00"
-    },
-    {
       "name": "ΝΩΜΑ Ρύζι Καρολίνα Σερρών 1kg",
       "type": "Rice",
       "shop": "Lidl",
@@ -214,22 +127,100 @@
       "kcal_eur": 2983.193,
       "confidence": "Estimate",
       "price_date": "2026-11-18T00:00:00"
-    }
-  ],
-  "snacks": [
+    },
     {
-      "name": "ΥΦΑΝΤΗΣ Ferrano σαλάμι αέρος 10 φέτες ",
-      "type": "Salami",
-      "shop": "Sklavenitis",
-      "price": 1.56,
-      "weight": 700.0,
-      "protein": 21.75,
-      "kcal": 392.5,
-      "protein_eur": 97.596,
-      "kcal_eur": 1761.218,
+      "name": "ΑΒ ΕΠΙΛΟΓΗ ΣΟΥΒ ΠΙΤΕΣ ΣΙΤΟΥ 820ΓΡ",
+      "type": "Pita bread",
+      "shop": "AB",
+      "price": 1.35,
+      "weight": 820.0,
+      "protein": 9.1,
+      "kcal": 275.0,
+      "protein_eur": 55.274,
+      "kcal_eur": 1670.37,
       "confidence": "USDA estimate",
       "price_date": "2026-11-18T00:00:00"
     },
+    {
+      "name": "ΑΒ ΕΠΙΛΟΓΗ Ψωμί Τοστ Σταρένιο 680g",
+      "type": "Bread",
+      "shop": "AB",
+      "price": 1.29,
+      "weight": 680.0,
+      "protein": 9.0,
+      "kcal": 278.5,
+      "protein_eur": 47.442,
+      "kcal_eur": 1468.062,
+      "confidence": "USDA estimate",
+      "price_date": "2026-11-18T00:00:00"
+    },
+    {
+      "name": "ΜΑΡΑΤΑ Κριτσίνια Σίτου με Ηλιόσπορο 400g",
+      "type": "Sunflower seeds",
+      "shop": "Sklavenitis",
+      "price": 1.85,
+      "weight": 400.0,
+      "protein": 21,
+      "kcal": 580,
+      "protein_eur": 45.405,
+      "kcal_eur": 1254.054,
+      "confidence": "Estimate",
+      "price_date": "2026-11-18T00:00:00"
+    },
+    {
+      "name": "MILBONA Γκούντα Τριμμένη 300g",
+      "type": "Gouda",
+      "shop": "Lidl",
+      "price": 1.65,
+      "weight": 300.0,
+      "protein": 24.94,
+      "kcal": 356.0,
+      "protein_eur": 45.345,
+      "kcal_eur": 647.273,
+      "confidence": "USDA estimate",
+      "price_date": "2026-11-18T00:00:00"
+    },
+    {
+      "name": "MILBONA Ένταμ 40% σε Φέτες 350g",
+      "type": "Edam",
+      "shop": "Lidl",
+      "price": 1.99,
+      "weight": 350.0,
+      "protein": 24.99,
+      "kcal": 357.0,
+      "protein_eur": 43.952,
+      "kcal_eur": 627.889,
+      "confidence": "USDA estimate",
+      "price_date": "2026-11-18T00:00:00"
+    },
+    {
+      "name": "ΜΑΝΝΑ Καλαμποκάλευρο 500g",
+      "type": "Corn flour",
+      "shop": "Sklavenitis",
+      "price": 0.9,
+      "weight": 500.0,
+      "protein": 6.93,
+      "kcal": 361.0,
+      "protein_eur": 38.5,
+      "kcal_eur": 2005.556,
+      "confidence": "USDA estimate",
+      "price_date": "2026-11-18T00:00:00"
+    },
+    {
+      "name": "ΑΦΟΙ ΧΑΪΤΟΓΛΟΥ Φυστικοβούτυρο Απαλό Χωρίς Γλουτένη 680g",
+      "type": "Peanut butter",
+      "shop": "Sklavenitis",
+      "price": 4.48,
+      "weight": 680.0,
+      "protein": 25,
+      "kcal": 600,
+      "protein_eur": 37.946,
+      "kcal_eur": 910.714,
+      "confidence": "Estimate",
+      "price_date": "2026-11-18T00:00:00"
+    }
+  ],
+  "snacks": [
     {
       "name": "ΑΒ ΕΠΙΛΟΓΗ ΣΟΥΒ ΠΙΤΕΣ ΣΙΤΟΥ 820ΓΡ",
       "type": "Pita bread",
@@ -411,6 +402,19 @@
       "kcal_eur": 376.31,
       "confidence": "USDA estimate",
       "price_date": "2026-11-18T00:00:00"
+    },
+    {
+      "name": "EMMENTAL ΣΕ ΦΕΤΕΣ 200ΓΡ",
+      "type": "Swiss cheese",
+      "shop": "AB",
+      "price": 2.15,
+      "weight": 200.0,
+      "protein": 26.96,
+      "kcal": 393.0,
+      "protein_eur": 25.079,
+      "kcal_eur": 365.581,
+      "confidence": "USDA estimate",
+      "price_date": "2026-11-18T00:00:00"
     }
   ],
   "calories": [
@@ -425,19 +429,6 @@
       "protein_eur": 194.906,
       "kcal_eur": 6867.925,
       "confidence": "USDA estimate",
-      "price_date": "2026-11-18T00:00:00"
-    },
-    {
-      "name": "ΜΑΡΑΤΑ Αλεύρι για Όλες τις Χρήσεις 1kg",
-      "type": "Flour",
-      "shop": "Sklavenitis",
-      "price": 0.68,
-      "weight": 1000.0,
-      "protein": 11.0,
-      "kcal": 376.0,
-      "protein_eur": 161.765,
-      "kcal_eur": 5529.412,
-      "confidence": "Exact name",
       "price_date": "2026-11-18T00:00:00"
     },
     {
@@ -519,19 +510,6 @@
       "price_date": "2026-11-18T00:00:00"
     },
     {
-      "name": "ΜΑΡΑΤΑ Βίδες 500g",
-      "type": "f38c41978a5a46d98e7da68139f1628c",
-      "shop": "Sklavenitis",
-      "price": 0.65,
-      "weight": 500.0,
-      "protein": 12.0,
-      "kcal": 363.0,
-      "protein_eur": 92.308,
-      "kcal_eur": 2792.308,
-      "confidence": "Exact name",
-      "price_date": "2026-11-18T00:00:00"
-    },
-    {
       "name": "PYRENEO Πυρηνέλαιο 4lt",
       "type": "Olive oil",
       "shop": "Lidl",
@@ -541,19 +519,6 @@
       "kcal": 804.4,
       "protein_eur": 0.0,
       "kcal_eur": 2477.105,
-      "confidence": "USDA estimate",
-      "price_date": "2026-11-18T00:00:00"
-    },
-    {
-      "name": "ΜΑΡΑΤΑ Σιμιγδάλι Ψιλό 500g",
-      "type": "Semolina",
-      "shop": "Sklavenitis",
-      "price": 0.75,
-      "weight": 500.0,
-      "protein": 12.68,
-      "kcal": 360.0,
-      "protein_eur": 84.533,
-      "kcal_eur": 2400.0,
       "confidence": "USDA estimate",
       "price_date": "2026-11-18T00:00:00"
     },
@@ -597,31 +562,70 @@
       "price_date": "2026-11-18T00:00:00"
     },
     {
-      "name": "MELISSA Λαζανάκι 500g",
-      "type": "616dfb76efcf4c2b8077cc0b8acdba46",
-      "shop": "Sklavenitis",
-      "price": 0.94,
+      "name": "ΑΒ ΕΠΙΛΟΓΗ ΣΟΥΒ ΠΙΤΕΣ ΣΙΤΟΥ 820ΓΡ",
+      "type": "Pita bread",
+      "shop": "AB",
+      "price": 1.35,
+      "weight": 820.0,
+      "protein": 9.1,
+      "kcal": 275.0,
+      "protein_eur": 55.274,
+      "kcal_eur": 1670.37,
+      "confidence": "USDA estimate",
+      "price_date": "2026-11-18T00:00:00"
+    },
+    {
+      "name": "KITBIS ΜΠΙΣΚΟΤΑ ΠΤΙ ΜΠΕΡ 225G",
+      "type": "Biscuits",
+      "shop": "AB",
+      "price": 0.64,
+      "weight": 225.0,
+      "protein": 5.36,
+      "kcal": 467.0,
+      "protein_eur": 18.844,
+      "kcal_eur": 1641.797,
+      "confidence": "USDA estimate",
+      "price_date": "2026-11-18T00:00:00"
+    },
+    {
+      "name": "ΑΒ ΕΠΙΛΟΓΗ Ψωμί Τοστ Σταρένιο 680g",
+      "type": "Bread",
+      "shop": "AB",
+      "price": 1.29,
+      "weight": 680.0,
+      "protein": 9.0,
+      "kcal": 278.5,
+      "protein_eur": 47.442,
+      "kcal_eur": 1468.062,
+      "confidence": "USDA estimate",
+      "price_date": "2026-11-18T00:00:00"
+    },
+    {
+      "name": "GUSTONA ΡΕΒΙΘΙΑ ΧΟΝ 500ΓΡ ΕΙΣΑΓ",
+      "type": "Chickpeas",
+      "shop": "AB",
+      "price": 1.3,
       "weight": 500.0,
-      "protein": 12.0,
-      "kcal": 356.0,
-      "protein_eur": 63.83,
-      "kcal_eur": 1893.617,
-      "confidence": "Exact name",
+      "protein": 20.47,
+      "kcal": 378.0,
+      "protein_eur": 78.731,
+      "kcal_eur": 1453.846,
+      "confidence": "USDA estimate",
       "price_date": "2026-11-18T00:00:00"
     }
   ],
   "by_store": {
     "Sklavenitis": {
       "discovered": 4127,
-      "protein_ranked": 1185
+      "protein_ranked": 1160
     },
     "Lidl": {
       "discovered": 810,
-      "protein_ranked": 229
+      "protein_ranked": 226
     },
     "AB": {
       "discovered": 3249,
-      "protein_ranked": 917
+      "protein_ranked": 902
     }
   }
 }
