@@ -1,12 +1,12 @@
 {
   "date": "2026-11-18",
-  "generated": "2026-12-08T14:43:32+00:00",
+  "generated": "2026-12-08T14:44:10+00:00",
   "stats": {
     "source_total": 10334,
     "store_products": 7623,
-    "food_candidates": 5265,
-    "ranked_products": 1594,
-    "matched_products": 108,
+    "food_candidates": 5266,
+    "ranked_products": 1595,
+    "matched_products": 109,
     "estimated_products": 1617,
     "unranked_products": 3671,
     "reviewed_label_products": 64,
@@ -31,15 +31,15 @@
       "reason": "HTTP 403; stopping requests"
     },
     "retailer_last_run": "2026-12-08",
-    "individual_price_checks": 67,
-    "barcode_linked_products": 10,
+    "individual_price_checks": 68,
+    "barcode_linked_products": 11,
     "direct_retailer_products": 0,
-    "non_estimated_ranked": 74,
+    "non_estimated_ranked": 75,
     "work_snack_products": 117,
     "reference_groups": 68,
     "usda_estimated_products": 1376,
     "candidate_review_products": 325,
-    "ranked_matched_products": 107,
+    "ranked_matched_products": 108,
     "nutrition_database_status": "Loaded",
     "nutrition_index_records": 17974,
     "nutrition_index_imported_at": "2026-12-08T12:25:56+00:00"
@@ -1596,11 +1596,11 @@
       "work_snacks": 101
     },
     "Lidl": {
-      "discovered": 816,
-      "protein_ranked": 227,
-      "nutrition_matches": 11,
+      "discovered": 817,
+      "protein_ranked": 228,
+      "nutrition_matches": 12,
       "retailer_reviewed_labels": 0,
-      "barcode_linked_labels": 6,
+      "barcode_linked_labels": 7,
       "work_snacks": 22
     },
     "AB": {
