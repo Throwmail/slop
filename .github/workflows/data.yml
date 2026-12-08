@@ -14,6 +14,7 @@ on:
       - 'build_data.py'
       - 'reference_foods.py'
       - 'matching.py'
+      - 'ranking_validation.py'
       - 'reviewed_labels.json'
       - '.github/workflows/data.yml'
 permissions:
