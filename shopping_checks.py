@@ -36,6 +36,9 @@ def merge(rows,products):
             discount=discount,price_date=date,price_source=source,checked_at=e["checked_at"],images=[],
             label_source=e["label_source"],needs_label=False,validation="Product-specific declaration")
         work_snack(row,[])
+        if row["snack"] and e.get("storage") in ("Keep chilled","Shelf-stable","Shelf-stable unopened"):
+            row["snack_storage"]=e["storage"]
+            row["shelf"]=e["storage"].startswith("Shelf-stable")
         rows[:]=[r for r in rows if not (r["id"]==pid and r["shop"]==e["shop"])]
         rows.append(row)
         if pid not in products:
