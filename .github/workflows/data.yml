@@ -17,6 +17,8 @@ on:
       - 'ranking_validation.py'
       - 'shopping_checks.py'
       - 'retailer_merge.py'
+      - 'nutrition_registry.py'
+      - 'retailer_nutrition_checks.json'
       - 'shopping_checks.json'
       - 'reviewed_labels.json'
       - '.github/workflows/data.yml'
