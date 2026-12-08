@@ -218,6 +218,13 @@ def build(snap=None):
                               "barcode_linked_labels":len({r["id"] for r in rows if r["shop"]==shop and r["confidence"]=="Barcode-linked label"}),
                               "work_snacks":len({r["id"] for r in rows if r["shop"]==shop and r["snack"]})}
                        for shop in ("Sklavenitis","Lidl","AB")}}
+    # Compact queue for independent evidence review; never automatically
+    # elevate name-matched nutrition to reviewed declaration.
+    review=[]
+    for r in sorted(rows,key=lambda x:-(x.get("protein_eur") or 0)):
+        if r["confidence"] not in ("Barcode","Exact name","Brand + tokens"):continue
+        review.append({k:r.get(k) for k in ("id","name","type","shop","price","price_date","weight","unit","protein","kcal","protein_eur","barcode","confidence")})
+    audit["identity_review_queue"]=review
     atomic(STATE/"quality-audit.json",json.dumps(audit,ensure_ascii=False,indent=2).encode())
     print("Top protein groups:",json.dumps(audit["protein"],ensure_ascii=False),flush=True)
 if __name__=="__main__":
