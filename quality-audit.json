@@ -1,13 +1,13 @@
 {
   "date": "2026-11-18",
-  "generated": "2026-12-08T14:45:04+00:00",
+  "generated": "2026-12-08T14:45:32+00:00",
   "stats": {
     "source_total": 10334,
     "store_products": 7623,
     "food_candidates": 5266,
     "ranked_products": 1595,
     "matched_products": 110,
-    "estimated_products": 1616,
+    "estimated_products": 1613,
     "unranked_products": 3671,
     "reviewed_label_products": 70,
     "photo_review_candidates": 5183,
@@ -19,6 +19,7 @@
     },
     "nutrition_registry_checks": 37,
     "nutrition_registry_ranked": 13,
+    "nutrition_registry_ranked_offers": 19,
     "nutrition_registry_missing": 23,
     "nutrition_registry_ambiguous": 1,
     "nutrition_registry_no_eligible_price": 0,
@@ -37,7 +38,7 @@
     "non_estimated_ranked": 81,
     "work_snack_products": 117,
     "reference_groups": 68,
-    "usda_estimated_products": 1375,
+    "usda_estimated_products": 1374,
     "candidate_review_products": 324,
     "ranked_matched_products": 109,
     "nutrition_database_status": "Loaded",
@@ -1606,8 +1607,8 @@
     "AB": {
       "discovered": 3255,
       "protein_ranked": 852,
-      "nutrition_matches": 27,
-      "retailer_reviewed_labels": 5,
+      "nutrition_matches": 30,
+      "retailer_reviewed_labels": 11,
       "barcode_linked_labels": 2,
       "work_snacks": 59
     }
@@ -1656,36 +1657,6 @@
       "kcal": 352.0,
       "protein_eur": 113.462,
       "barcode": "5213001240039",
-      "confidence": "Exact name"
-    },
-    {
-      "id": "4f3553d6d8794a7ba909a8e15425d7c1",
-      "name": "ΜΑΚΒΕΛ Σπαγγέτι Νο6 500gr",
-      "type": "Pasta",
-      "shop": "AB",
-      "price": 0.7,
-      "price_date": "2026-11-18T00:00:00",
-      "weight": 500.0,
-      "unit": "g",
-      "protein": 12.0,
-      "kcal": 362.0,
-      "protein_eur": 85.714,
-      "barcode": "5201013012508",
-      "confidence": "Exact name"
-    },
-    {
-      "id": "937a13e56141403db58ae01e2d8f2b19",
-      "name": "ΜΑΚΒΕΛ Πένες Ριγέ 500gr",
-      "type": "Pasta",
-      "shop": "AB",
-      "price": 0.88,
-      "price_date": "2026-11-18T00:00:00",
-      "weight": 500.0,
-      "unit": "g",
-      "protein": 12.0,
-      "kcal": 362.0,
-      "protein_eur": 68.182,
-      "barcode": "5201013012584",
       "confidence": "Exact name"
     },
     {
@@ -1746,21 +1717,6 @@
       "kcal": 350.0,
       "protein_eur": 41.139,
       "barcode": "5201544300037",
-      "confidence": "Exact name"
-    },
-    {
-      "id": "616dfb76efcf4c2b8077cc0b8acdba46",
-      "name": "MELISSA Λαζανάκι 500g",
-      "type": "Pasta",
-      "shop": "AB",
-      "price": 1.5,
-      "price_date": "2026-11-18T00:00:00",
-      "weight": 500.0,
-      "unit": "g",
-      "protein": 12.0,
-      "kcal": 356.0,
-      "protein_eur": 40.0,
-      "barcode": "5201193101078",
       "confidence": "Exact name"
     },
     {
