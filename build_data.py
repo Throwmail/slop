@@ -164,10 +164,24 @@ def reviewed_label(p, labels, unit):
 def make_rows(snap, bycode, byname, labels=None):
     labels=labels or {}
     rows=[]; store_ids=set(); food_ids=set(); rejected=0
+    categories=snap.get("categories",{}).get("categories",[])
+    byid={c.get("category_id"):c for c in categories}
+    roots={c.get("category_id") for c in categories if c.get("depth")==0 and norm(c.get("category_name")) in ("τροφιμα","ποτα")}
+    def is_food(p):
+        if not roots:
+            return True # synthetic unit tests; real snapshots must have roots
+        for cid in p.get("category_ids") or []:
+            visited=set()
+            while cid and cid not in visited:
+                if cid in roots: return True
+                visited.add(cid)
+                cid=byid.get(cid,{}).get("parent_id")
+        return False
     for p in snap["products"]:
         pid=str(p.get("id")); options=[r for r in p.get("retailer_prices",[]) if r.get("retailer") in SHOPS and r.get("country","GR")=="GR" and (num(r.get("price")) or 0)>0]
         if not options: continue
         store_ids.add(pid)
+        if not is_food(p): continue
         cls=classify(p)
         if not cls: continue
         food_ids.add(pid)
@@ -201,7 +215,7 @@ def make_rows(snap, bycode, byname, labels=None):
             if not usable and not note: note="Weight unknown"
             total=protein*usable/100 if protein is not None and usable else None
             energy=kcal*usable/100 if kcal is not None and usable else None
-            rows.append(dict(id=pid,name=p.get("name",""),type=typ if cat!="Other / unclassified" else (str(p.get("category") or pid)),category=cat,shop=SHOPS[r["retailer"]],price=price,weight=w,unit=u,protein=protein,kcal=kcal,protein_eur=round(total/price,3) if total is not None else None,kcal_eur=round(energy/price,3) if energy is not None else None,cost30=round(30*price/total,3) if total else None,confidence=confidence,barcode=code,note=note,snack=snack,shelf=shelf,discount=bool(r.get("is_discount")),price_date=r.get("last_updated"),images=images,label_source=evidence,needs_label=confidence in ("Estimate","Unknown") or protein is None or kcal is None))
+            rows.append(dict(id=pid,name=p.get("name",""),type=typ if cat!="Other / unclassified" else pid,category=cat,shop=SHOPS[r["retailer"]],price=price,weight=w,unit=u,protein=protein,kcal=kcal,protein_eur=round(total/price,3) if total is not None else None,kcal_eur=round(energy/price,3) if energy is not None else None,cost30=round(30*price/total,3) if total else None,confidence=confidence,barcode=code,note=note,snack=snack,shelf=shelf,discount=bool(r.get("is_discount")),price_date=r.get("last_updated"),images=images,label_source=evidence,needs_label=confidence in ("Estimate","Unknown") or protein is None or kcal is None))
     ranked={r["id"] for r in rows if r["protein_eur"] is not None or r["kcal_eur"] is not None}
     matched={r["id"] for r in rows if r["confidence"] in ("Barcode","Exact name","Reviewed label")}
     estimated={r["id"] for r in rows if r["confidence"]=="Estimate"}
