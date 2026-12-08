@@ -1,6 +1,6 @@
 {
   "date": "2026-11-18",
-  "generated": "2026-12-08T13:45:09+00:00",
+  "generated": "2026-12-08T13:45:28+00:00",
   "stats": {
     "source_total": 10334,
     "store_products": 7623,
@@ -18,7 +18,7 @@
       "Nut or seed ingredient mistaken for whole food": 2
     },
     "individual_price_checks": 10,
-    "work_snack_products": 57,
+    "work_snack_products": 86,
     "reference_groups": 68,
     "usda_estimated_products": 1390,
     "candidate_review_products": 329,
@@ -355,6 +355,24 @@
       "snack_storage": "Shelf-stable"
     },
     {
+      "name": "ΓΑΛΠΟ Γιαούρτι Αγελάδος 2% 3x200g",
+      "type": "Yogurt",
+      "shop": "Lidl",
+      "price": 1.35,
+      "weight": 600.0,
+      "protein": 5.25,
+      "kcal": 63.0,
+      "protein_eur": 23.333,
+      "kcal_eur": 280.0,
+      "confidence": "USDA estimate",
+      "price_date": "2026-11-18T00:00:00",
+      "snack_portion": 200.0,
+      "snack_protein": 10.5,
+      "snack_kcal": 126,
+      "snack_cost": 0.45,
+      "snack_storage": "Keep chilled"
+    },
+    {
       "name": "ΣΕΡΓΑΛ Φρέσκο Γάλα 1,5% Λιπαρά 500ml",
       "type": "Milk",
       "shop": "Sklavenitis",
@@ -373,22 +391,22 @@
       "snack_storage": "Check label; keep chilled if required"
     },
     {
-      "name": "ΑΒ Γιαούρτι Αγελαδινό 2% 240g",
-      "type": "Yogurt",
-      "shop": "AB",
-      "price": 0.65,
-      "weight": 240.0,
-      "protein": 5.25,
-      "kcal": 63.0,
-      "protein_eur": 19.385,
-      "kcal_eur": 232.615,
-      "confidence": "USDA estimate",
-      "price_date": "2026-11-18T00:00:00",
-      "snack_portion": 240.0,
-      "snack_protein": 12.6,
-      "snack_kcal": 151,
-      "snack_cost": 0.65,
-      "snack_storage": "Keep chilled"
+      "name": "ΔΕΛΤΑ Vitaline Protein Ρόφημα Γάλακτος με γεύση Σοκολάτα Χωρίς λακτόζη 330ml",
+      "type": "Protein shake",
+      "shop": "Sklavenitis",
+      "price": 2.26,
+      "weight": 330,
+      "protein": 10.6,
+      "kcal": 60,
+      "protein_eur": 15.478,
+      "kcal_eur": 87.611,
+      "confidence": "Reviewed label",
+      "price_date": "2026-12-07",
+      "snack_portion": 330,
+      "snack_protein": 35.0,
+      "snack_kcal": 198,
+      "snack_cost": 2.26,
+      "snack_storage": "Shelf-stable unopened"
     },
     {
       "name": "ΟΛΥΜΠΟΣ Protein Πουτίγκα με γεύση Φουντούκι Χωρίς προσθήκη ζάχαρης 200g",
@@ -705,21 +723,21 @@
       "protein_ranked": 1106,
       "nutrition_matches": 43,
       "retailer_reviewed_labels": 10,
-      "work_snacks": 51
+      "work_snacks": 77
     },
     "Lidl": {
       "discovered": 810,
       "protein_ranked": 221,
       "nutrition_matches": 5,
       "retailer_reviewed_labels": 0,
-      "work_snacks": 10
+      "work_snacks": 17
     },
     "AB": {
       "discovered": 3249,
       "protein_ranked": 846,
       "nutrition_matches": 20,
       "retailer_reviewed_labels": 0,
-      "work_snacks": 32
+      "work_snacks": 50
     }
   }
 }
