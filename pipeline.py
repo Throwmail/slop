@@ -1,0 +1,150 @@
+"""Persistent Budget Bulk GR data builder. Standard library only for daily updates."""
+import collections
+import csv
+import datetime as dt
+import gzip
+import json
+import os
+import pathlib
+import re
+import sqlite3
+import sys
+import tempfile
+from build_data import BASE, fetch, key, norm, num, make_rows, self_test, barcode, weight
+
+STATE=pathlib.Path(os.environ.get("BULK_STATE","state"))
+INDEX=STATE/"off-gr.json.gz"
+DB=STATE/"master.sqlite3"
+PUBLIC=STATE/"products.json"
+def now():
+    return dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+def atomic(path, content):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=path.parent,delete=False) as f:
+        f.write(content); temp=f.name
+    os.replace(temp,path)
+def snapshot():
+    ptr=fetch(BASE+"data/latest.json")
+    path=ptr["path"]
+    if not re.fullmatch(r"data/\d{4}/posokanei-\d{4}-\d{2}-\d{2}\.json",path):
+        raise ValueError("Invalid archive path")
+    snap=fetch(BASE+path)
+    categories=snap.get("categories",{}).get("categories",[])
+    if not snap.get("products") or len(snap["products"])!=snap.get("collected"):
+        raise ValueError("Incomplete price archive")
+    if snap.get("collected")!=snap.get("total"):
+        raise ValueError("Archive reports incomplete catalogue")
+    if not any(c.get("depth")==0 and norm(c.get("category_name"))=="τροφιμα" for c in categories):
+        raise ValueError("Food taxonomy missing")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}",snap.get("date","")):
+        raise ValueError("Invalid snapshot date")
+    print("Archive snapshot",snap["date"],len(snap["products"]),flush=True)
+    return snap
+def package(q,u,quantity):
+    n=num(q); u=norm(u)
+    if n and n>0 and u in ("g","ml","kg","l"):
+        return (n*1000,"g" if u=="kg" else "ml") if u in ("kg","l") else (n,u)
+    # Exact simple quantity only; avoid ambiguous multipacks.
+    m=re.fullmatch(r"\s*(\d+(?:[.,]\d+)?)\s*(g|gr|γρ|kg|ml|l|lt)\s*",norm(quantity))
+    if m:
+        n=num(m[1]); u=m[2]
+        return (n*1000,"g" if u=="kg" else "ml") if u in ("kg","l","lt") else (n,"ml" if u=="ml" else "g")
+    return None,None
+def import_off(path):
+    """Scan a completed local bulk export; never query the remote parquet in place."""
+    csv.field_size_limit(16*1024*1024)
+    rows=[]; scanned=0
+    with gzip.open(path,"rt",encoding="utf-8",newline="") as f:
+        reader=csv.DictReader(f,delimiter="\t")
+        required={"code","product_name","brands","countries_tags","proteins_100g","energy-kcal_100g","quantity"}
+        if not required.issubset(reader.fieldnames or []):
+            raise ValueError("OFF export missing expected fields: "+str(required-set(reader.fieldnames or [])))
+        for r in reader:
+            scanned+=1
+            if scanned%250000==0: print("OFF records scanned",scanned,"kept",len(rows),flush=True)
+            code=r.get("code",""); name=r.get("product_name",""); brands=r.get("brands","")
+            if "en:greece" not in r.get("countries_tags","").split(",") and not code.startswith(("520","521")) and not re.search(r"[\u0370-\u03ff]",name):
+                continue
+            if not re.fullmatch(r"\d{8}|\d{12,14}",code): continue
+            p=num(r.get("proteins_100g")); k=num(r.get("energy-kcal_100g"))
+            if p is None or k is None or not 0<=p<=100 or not 0<=k<=900: continue
+            w,u=package(r.get("product_quantity"),r.get("product_quantity_unit"),r.get("quantity"))
+            rows.append([code,p,k,w,u,name,brands])
+    if scanned<100000 or len(rows)<100:
+        raise ValueError("Implausibly small nutrition export; retaining previous index")
+    data={"imported_at":now(),"scanned":scanned,"rows":rows,"source":"https://world.openfoodfacts.org/data","license":"ODbL-1.0"}
+    atomic(INDEX,gzip.compress(json.dumps(data,ensure_ascii=False,separators=(",",":")).encode(),mtime=0))
+    print("OFF index complete",scanned,len(rows),flush=True)
+def load_index():
+    bycode={};byname=collections.defaultdict(list)
+    if not INDEX.exists():
+        return bycode,byname,{"status":"Not imported","records":0}
+    with gzip.open(INDEX,"rt",encoding="utf-8") as f: data=json.load(f)
+    for code,p,k,w,u,name,brands in data["rows"]:
+        rec=(code,p,k,w,u);bycode[code]=rec
+        nk=key(name)
+        for brand in str(brands).split(","):
+            bk=key(brand)
+            if len(nk)<5 or len(bk)<2:continue
+            full=nk if nk.startswith(bk+" ") else bk+" "+nk
+            byname[full].append(rec)
+    return bycode,byname,{"status":"Loaded","records":len(bycode),"imported_at":data["imported_at"]}
+SCHEMA="""
+PRAGMA foreign_keys=ON;
+CREATE TABLE IF NOT EXISTS products(id TEXT PRIMARY KEY, name TEXT NOT NULL, raw_json TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS offers(product_id TEXT NOT NULL REFERENCES products(id),shop TEXT NOT NULL,price REAL NOT NULL,price_date TEXT,details TEXT NOT NULL,PRIMARY KEY(product_id,shop));
+CREATE TABLE IF NOT EXISTS price_history(product_id TEXT NOT NULL,shop TEXT NOT NULL,price REAL NOT NULL,observed_date TEXT NOT NULL,discount INTEGER NOT NULL,PRIMARY KEY(product_id,shop,observed_date));
+CREATE TABLE IF NOT EXISTS nutrition(product_id TEXT PRIMARY KEY REFERENCES products(id),protein REAL,kcal REAL,confidence TEXT NOT NULL,evidence_url TEXT,barcode TEXT,details TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS metadata(key TEXT PRIMARY KEY,value TEXT NOT NULL);
+"""
+def build(snap=None):
+    self_test()
+    STATE.mkdir(parents=True,exist_ok=True)
+    if snap is None: snap=snapshot()
+    bycode,byname,off=load_index()
+    labels=json.loads(pathlib.Path("reviewed_labels.json").read_text(encoding="utf-8"))
+    rows,stats=make_rows(snap,bycode,byname,labels)
+    # retain only the cheapest source quote for each product/store; never conflate shops
+    unique={}
+    for r in rows:
+        k=(r["id"],r["shop"])
+        if k not in unique or r["price"]<unique[k]["price"]:unique[k]=r
+    rows=list(unique.values())
+    if not rows or not stats["ranked_products"]:raise ValueError("No rankable rows; refusing to publish")
+    if PUBLIC.exists():
+        prev=json.loads(PUBLIC.read_text())
+        if prev["date"]>snap["date"]:raise ValueError("Price source is older than stored snapshot")
+        if len(rows)<len(prev["rows"])*.5:raise ValueError("Unexpected coverage loss; refusing to publish")
+        if off["status"]!="Loaded" and prev["stats"].get("matched_products",0)>0:
+            raise ValueError("Missing nutrition index; preserving previous data")
+    stats["nutrition_database_status"]=off["status"]
+    stats["nutrition_index_records"]=off["records"]
+    stats["nutrition_index_imported_at"]=off.get("imported_at")
+    # Keep persistent historical price observations, and normalized current nutrition/offer tables.
+    raw={str(p.get("id")):p for p in snap["products"]}
+    con=sqlite3.connect(DB)
+    con.executescript(SCHEMA)
+    with con:
+        con.execute("DELETE FROM offers")
+        for r in rows:
+            pid=r["id"]
+            con.execute("INSERT INTO products VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name,raw_json=excluded.raw_json",(pid,r["name"],json.dumps(raw[pid],ensure_ascii=False)))
+            con.execute("INSERT INTO offers VALUES(?,?,?,?,?)",(pid,r["shop"],r["price"],r.get("price_date"),json.dumps(r,ensure_ascii=False)))
+            d=(r.get("price_date") or snap["date"])[:10]
+            con.execute("INSERT INTO price_history VALUES(?,?,?,?,?) ON CONFLICT(product_id,shop,observed_date) DO UPDATE SET price=excluded.price,discount=excluded.discount",(pid,r["shop"],r["price"],d,int(r["discount"])))
+            con.execute("INSERT INTO nutrition VALUES(?,?,?,?,?,?,?) ON CONFLICT(product_id) DO UPDATE SET protein=excluded.protein,kcal=excluded.kcal,confidence=excluded.confidence,evidence_url=excluded.evidence_url,barcode=excluded.barcode,details=excluded.details",(pid,r["protein"],r["kcal"],r["confidence"],r.get("label_source"),r.get("barcode"),json.dumps({"needs_label":r.get("needs_label"),"images":r.get("images")},ensure_ascii=False)))
+        con.execute("INSERT INTO metadata VALUES('price_date',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",(snap["date"],))
+    if con.execute("PRAGMA integrity_check").fetchone()[0]!="ok":raise ValueError("SQLite integrity check failed")
+    con.close()
+    out={"date":snap["date"],"generated":now(),"stats":stats,"rows":rows}
+    atomic(PUBLIC,json.dumps(out,ensure_ascii=False,separators=(",",":")).encode())
+    print(json.dumps(stats),flush=True)
+if __name__=="__main__":
+    if len(sys.argv)>1 and sys.argv[1]=="import-off":import_off(sys.argv[2])
+    elif len(sys.argv)>1 and sys.argv[1]=="test":
+        self_test()
+        assert package(None,None,"500 g")== (500,"g")
+        assert package(None,None,"2 x 500 g")== (None,None)
+        assert package("0.5","l","")== (500,"ml")
+        print("Pipeline unit checks passed")
+    else:build()
