@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: '35 5 * * *'
   workflow_run:
-    workflows: ["Import Greek nutrition index"]
+    workflows: ["Import Greek nutrition index", "Collect Sklavenitis catalogue"]
     types: [completed]
     branches: [main]
   push:
@@ -16,6 +16,7 @@ on:
       - 'matching.py'
       - 'ranking_validation.py'
       - 'shopping_checks.py'
+      - 'retailer_merge.py'
       - 'shopping_checks.json'
       - 'reviewed_labels.json'
       - '.github/workflows/data.yml'
