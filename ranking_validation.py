@@ -61,7 +61,7 @@ def work_snack(r,leaves):
         if not set(leaves)&{"nuts","peanuts","almonds","walnuts","cashews","pistachios","hazelnuts","pumpkin seeds","sunflower seeds","other snacks","chickpea","mixed nuts"} and r.get("confidence")=="Estimate":return
         if re.search(r"με κελυφ|με φλουδ|αξεφλουδ|in.shell|unshelled|κριτσιν|χαλβα|μπαρ|βουτυρ|σοκολατ|δημητρ|γκρανολ|μουσλι|clusters|granola|muesli|cereal|breadstick|halva|butter",n):return
         serving=min(60,w);storage="Shelf-stable"
-    elif t in ("Greek yogurt","Yogurt") and r["unit"]=="g":
+    elif t in ("Greek yogurt","Yogurt","Cottage cheese") and r["unit"]=="g":
         serving=min(250,individual if multi else w);storage="Keep chilled"
     elif re.search(r"μπαρ|(?:\bbar\b)",n) and (t in ("Protein bars","Cereal bars") or any(x in leaves for x in ("bar cereals",))):
         if r["unit"]!="g":return
