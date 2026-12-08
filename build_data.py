@@ -98,12 +98,19 @@ def nutrition_index(codes):
     db.execute("SET threads=2")
     db.execute("SET memory_limit='4GB'")
     db.execute("INSTALL httpfs; LOAD httpfs")
+    # Pin a single immutable Hub revision for all range reads.
+    revision=fetch("https://huggingface.co/api/datasets/openfoodfacts/product-database")["sha"]
+    if not re.fullmatch(r"[a-f0-9]{40}",revision):
+        raise ValueError("Invalid nutrition dataset revision")
+    off_url=OFF.replace("/resolve/main/","/resolve/"+revision+"/")
+    print("Nutrition dataset revision:",revision,flush=True)
+    db.execute("SET http_timeout=60")
     # Read projected columns only; use Greece-tagged products for conservative name
     # matches, plus any exact source barcodes regardless of country.
     sql="""SELECT code, product_name, brands, product_quantity, product_quantity_unit, nutriments
       FROM read_parquet(?) WHERE coalesce(obsolete,false)=false
       AND (list_contains(countries_tags,'en:greece') OR code IN (SELECT unnest(?::VARCHAR[])))"""
-    result=db.execute(sql,[OFF,list(codes)])
+    result=db.execute(sql,[off_url,list(codes)])
     bycode={}; byname=collections.defaultdict(list)
     while True:
         batch=result.fetchmany(1000)
