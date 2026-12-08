@@ -1,6 +1,6 @@
 {
   "date": "2026-11-18",
-  "generated": "2026-12-08T14:23:02+00:00",
+  "generated": "2026-12-08T14:32:00+00:00",
   "stats": {
     "source_total": 10334,
     "store_products": 7623,
@@ -17,8 +17,19 @@
       "Package quantity not independently corroborated by product title": 30,
       "Nut or seed ingredient mistaken for whole food": 2
     },
+    "retailer_discovered": 36,
+    "retailer_accepted": 0,
+    "retailer_added": 0,
+    "retailer_unavailable_removed": 0,
+    "retailer_blocked": {
+      "date": "2026-12-08",
+      "reason": "HTTP 403; stopping requests"
+    },
+    "retailer_last_run": "2026-12-08",
     "individual_price_checks": 46,
     "barcode_linked_products": 5,
+    "direct_retailer_products": 0,
+    "non_estimated_ranked": 46,
     "work_snack_products": 108,
     "reference_groups": 68,
     "usda_estimated_products": 1379,
