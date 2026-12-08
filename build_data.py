@@ -129,7 +129,33 @@ def nutrition_index(codes):
                     full=nk if nk.startswith(bk+" ") else bk+" "+nk
                     byname[full].append(record)
     return bycode,byname
-def make_rows(snap, bycode, byname):
+def image_candidates(p):
+    candidates = [p.get("image_url")]
+    for item in p.get("images") or []:
+        if isinstance(item,str):
+            candidates.append(item)
+        elif isinstance(item,dict):
+            candidates.extend(item.get(k) for k in ("url","image_url","src"))
+    return list(dict.fromkeys(x for x in candidates if isinstance(x,str) and x.startswith("https://")))[:12]
+
+def reviewed_label(p, labels, unit):
+    # Only manually reviewed exact product variants; do not promote OCR guesses.
+    label = labels.get(str(p.get("id")))
+    if not isinstance(label,dict) or label.get("reviewed") is not True:
+        return None
+    if key(label.get("product_name")) != key(p.get("name")):
+        return None
+    if label.get("basis") != ("100ml" if unit=="ml" else "100g"):
+        return None
+    if not isinstance(label.get("source_url"),str) or not label["source_url"].startswith("https://"):
+        return None
+    protein,kcal=num(label.get("protein")),num(label.get("kcal"))
+    if protein is None or kcal is None or not 0<=protein<=100 or not 0<=kcal<=900:
+        return None
+    return protein,kcal,label["source_url"]
+
+def make_rows(snap, bycode, byname, labels=None):
+    labels=labels or {}
     rows=[]; store_ids=set(); food_ids=set(); rejected=0
     for p in snap["products"]:
         pid=str(p.get("id")); options=[r for r in p.get("retailer_prices",[]) if r.get("retailer") in SHOPS and r.get("country","GR")=="GR" and (num(r.get("price")) or 0)>0]
@@ -150,6 +176,12 @@ def make_rows(snap, bycode, byname):
             confidence="Estimate"
         else:
             confidence="Unknown"
+        label=reviewed_label(p,labels,u)
+        evidence=None
+        if label:
+            protein,kcal,evidence=label
+            confidence="Reviewed label"
+        images=image_candidates(p)
         # Cans with liquid, bone-in meat, shell-on nuts, and count-only packs need
         # edible/drained weights. Do not rank using a gross weight.
         risk=re.search(r"κονσερβ|\bτονο[συ]?\b|σαρδελ|\btuna\b|με κοκ|με οστ|με κελυφ|με φλουδ|in shell|bone.in",norm(p.get("name"))) or cat=="Eggs"
@@ -162,11 +194,11 @@ def make_rows(snap, bycode, byname):
             if not usable and not note: note="Weight unknown"
             total=protein*usable/100 if protein is not None and usable else None
             energy=kcal*usable/100 if kcal is not None and usable else None
-            rows.append(dict(id=pid,name=p.get("name",""),type=typ if cat!="Other / unclassified" else (str(p.get("category") or pid)),category=cat,shop=SHOPS[r["retailer"]],price=price,weight=w,unit=u,protein=protein,kcal=kcal,protein_eur=round(total/price,3) if total is not None else None,kcal_eur=round(energy/price,3) if energy is not None else None,cost30=round(30*price/total,3) if total else None,confidence=confidence,barcode=code,note=note,snack=snack,shelf=shelf,discount=bool(r.get("is_discount")),price_date=r.get("last_updated")))
+            rows.append(dict(id=pid,name=p.get("name",""),type=typ if cat!="Other / unclassified" else (str(p.get("category") or pid)),category=cat,shop=SHOPS[r["retailer"]],price=price,weight=w,unit=u,protein=protein,kcal=kcal,protein_eur=round(total/price,3) if total is not None else None,kcal_eur=round(energy/price,3) if energy is not None else None,cost30=round(30*price/total,3) if total else None,confidence=confidence,barcode=code,note=note,snack=snack,shelf=shelf,discount=bool(r.get("is_discount")),price_date=r.get("last_updated"),images=images,label_source=evidence,needs_label=confidence in ("Estimate","Unknown") or protein is None or kcal is None))
     ranked={r["id"] for r in rows if r["protein_eur"] is not None or r["kcal_eur"] is not None}
-    matched={r["id"] for r in rows if r["confidence"] in ("Barcode","Exact name")}
+    matched={r["id"] for r in rows if r["confidence"] in ("Barcode","Exact name","Reviewed label")}
     estimated={r["id"] for r in rows if r["confidence"]=="Estimate"}
-    return rows,dict(source_total=len(snap["products"]),store_products=len(store_ids),food_candidates=len(food_ids),ranked_products=len(ranked),matched_products=len(matched),estimated_products=len(estimated),unranked_products=len(food_ids-ranked))
+    return rows,dict(source_total=len(snap["products"]),store_products=len(store_ids),food_candidates=len(food_ids),ranked_products=len(ranked),matched_products=len(matched),estimated_products=len(estimated),unranked_products=len(food_ids-ranked),reviewed_label_products=len({r["id"] for r in rows if r["confidence"]=="Reviewed label"}),photo_review_candidates=len({r["id"] for r in rows if r["needs_label"] and r["images"]}))
 def self_test():
     assert weight({"unit":"kg","unit_quantity":.5})==(500,"g")
     p={"id":"x","name":"Φακές ψιλές 500g","category":"Όσπρια","unit":"kg","unit_quantity":.5,"retailer_prices":[{"retailer":"lidl","country":"GR","price":1,"price_normalized":2}]}
@@ -174,6 +206,13 @@ def self_test():
     assert rows[0]["protein_eur"]==122.5 and stats["ranked_products"]==1
     assert classify({"category":"Σαμπουάν","name":"test"}) is None
     assert key("ΜΑΡΑΤΑ  Φακές 500g")=="μαρατα φακεσ"
+    p["image_url"]="https://example.org/pack.jpg"
+    label={"x":{"reviewed":True,"product_name":p["name"],"basis":"100g","protein":26,"kcal":340,"source_url":"https://example.org/label.jpg"}}
+    rows,_=make_rows({"products":[p]}, {}, {},label)
+    assert rows[0]["confidence"]=="Reviewed label" and rows[0]["protein_eur"]==130
+    assert rows[0]["images"]==[p["image_url"]] and not rows[0]["needs_label"]
+    label["x"]["basis"]="100ml"
+    assert make_rows({"products":[p]}, {}, {},label)[0][0]["confidence"]=="Estimate"
     print("Self-tests passed")
 def main():
     self_test()
@@ -191,7 +230,8 @@ def main():
     except Exception as e:
         print("Nutrition database failed; publishing labeled estimates only:",str(e),flush=True)
         off_status="Unavailable: "+type(e).__name__
-    rows,stats=make_rows(snap,bycode,byname)
+    labels=json.loads(pathlib.Path("reviewed_labels.json").read_text(encoding="utf-8"))
+    rows,stats=make_rows(snap,bycode,byname,labels)
     if not rows: raise ValueError("No matching store prices; refusing empty deployment")
     stats["nutrition_database_status"]=off_status
     print(json.dumps(stats),flush=True)
