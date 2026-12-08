@@ -1,15 +1,15 @@
 {
   "date": "2026-11-18",
-  "generated": "2026-12-08T14:40:49+00:00",
+  "generated": "2026-12-08T14:41:35+00:00",
   "stats": {
     "source_total": 10334,
     "store_products": 7623,
-    "food_candidates": 5258,
-    "ranked_products": 1586,
-    "matched_products": 100,
+    "food_candidates": 5260,
+    "ranked_products": 1589,
+    "matched_products": 103,
     "estimated_products": 1617,
-    "unranked_products": 3672,
-    "reviewed_label_products": 61,
+    "unranked_products": 3671,
+    "reviewed_label_products": 64,
     "photo_review_candidates": 5183,
     "ranking_exclusions": {
       "Keyword-only nutrition not supported by product taxonomy": 109,
@@ -31,15 +31,15 @@
       "reason": "HTTP 403; stopping requests"
     },
     "retailer_last_run": "2026-12-08",
-    "individual_price_checks": 59,
+    "individual_price_checks": 62,
     "barcode_linked_products": 5,
     "direct_retailer_products": 0,
-    "non_estimated_ranked": 66,
+    "non_estimated_ranked": 69,
     "work_snack_products": 112,
     "reference_groups": 68,
     "usda_estimated_products": 1376,
     "candidate_review_products": 325,
-    "ranked_matched_products": 99,
+    "ranked_matched_products": 102,
     "nutrition_database_status": "Loaded",
     "nutrition_index_records": 17974,
     "nutrition_index_imported_at": "2026-12-08T12:25:56+00:00"
@@ -1588,10 +1588,10 @@
   ],
   "by_store": {
     "Sklavenitis": {
-      "discovered": 4159,
-      "protein_ranked": 1133,
-      "nutrition_matches": 89,
-      "retailer_reviewed_labels": 56,
+      "discovered": 4161,
+      "protein_ranked": 1136,
+      "nutrition_matches": 92,
+      "retailer_reviewed_labels": 59,
       "barcode_linked_labels": 1,
       "work_snacks": 100
     },
