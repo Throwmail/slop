@@ -344,5 +344,22 @@
     "price_date": "2026-12-06",
     "checked_at": "2026-12-08",
     "discount": false
+  },
+  {
+    "id": "7716262",
+    "name": "FYTRO Κιμάς Σόγια Vegan 400g",
+    "type": "Soy mince",
+    "category": "Soy",
+    "weight": 400,
+    "unit": "g",
+    "price": 3.2,
+    "protein": 51,
+    "kcal": 350,
+    "shop": "AB",
+    "price_source": "https://www.ab.gr/el/eshop/Vasika-typopoiimena-trofima/Saltses-Dressings/Diafora-dressings/c/010012005",
+    "label_source": "https://www.sklavenitis.gr/katigories/trofima-pantopoleioy/sitari-kinoa-sogia-alla-dimitriaka/sogia/fytro-kimas-sogia-400gr-221190-4163150/",
+    "price_date": "2026-12-08",
+    "checked_at": "2026-12-08",
+    "discount": false
   }
 ]
