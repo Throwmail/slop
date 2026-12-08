@@ -118,8 +118,24 @@ def build(snap=None):
                 proposed[pid]=rec
             if review:candidates[pid]=review
     rows,stats=make_rows(snap,bycode,byname,labels,proposed)
+    # A stable, compact reference file is populated once by the data workflow.
+    # Generic estimates are never counted as product-specific matches.
+    reference_path=STATE/"usda-reference.json"
+    if reference_path.exists():
+        from reference_foods import apply as apply_reference
+        reference=json.loads(reference_path.read_text(encoding="utf-8"))
+        apply_reference(rows,{str(p["id"]):p for p in snap["products"]},
+                        {c["category_id"]:c for c in snap["categories"]["categories"]},reference)
+    else:
+        print("USDA reference file not available; retaining existing fallback estimates",flush=True)
+    stats["reference_groups"]=len(reference) if reference_path.exists() else 0
+    ranked={r["id"] for r in rows if r["protein_eur"] is not None or r["kcal_eur"] is not None}
+    stats["ranked_products"]=len(ranked)
+    stats["unranked_products"]=stats["food_candidates"]-len(ranked)
+    stats["estimated_products"]=len({r["id"] for r in rows if r["confidence"] in ("Estimate","USDA estimate")})
+    stats["usda_estimated_products"]=len({r["id"] for r in rows if r["confidence"]=="USDA estimate" and r["id"] in ranked})
     for r in rows:
-        if r["confidence"] in ("Estimate","Unknown") and r["id"] in candidates:
+        if r["confidence"] in ("Estimate","USDA estimate","Unknown") and r["id"] in candidates:
             r["match_candidates"]=candidates[r["id"]]
     stats["candidate_review_products"]=len({r["id"] for r in rows if r.get("match_candidates")})
     stats["ranked_matched_products"]=len({r["id"] for r in rows if r["confidence"] in ("Barcode","Exact name","Brand + tokens","Reviewed label") and (r["protein_eur"] is not None or r["kcal_eur"] is not None)})
@@ -159,7 +175,11 @@ def build(snap=None):
     atomic(PUBLIC,json.dumps(out,ensure_ascii=False,separators=(",",":")).encode())
     print(json.dumps(stats),flush=True)
 if __name__=="__main__":
-    if len(sys.argv)>1 and sys.argv[1]=="import-off":import_off(sys.argv[2])
+    if len(sys.argv)>1 and sys.argv[1]=="import-usda":
+        from reference_foods import make_reference
+        STATE.mkdir(parents=True,exist_ok=True)
+        make_reference(sys.argv[2],STATE/"usda-reference.json")
+    elif len(sys.argv)>1 and sys.argv[1]=="import-off":import_off(sys.argv[2])
     elif len(sys.argv)>1 and sys.argv[1]=="test":
         self_test()
         from matching import self_test as match_test
