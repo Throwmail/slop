@@ -131,6 +131,13 @@ def build(snap=None):
     from ranking_validation import apply as validate_rankings
     stats["ranking_exclusions"]=validate_rankings(rows,{str(p["id"]):p for p in snap["products"]},
                         {c["category_id"]:c for c in snap["categories"]["categories"]})
+    raw={str(p["id"]):p for p in snap["products"]}
+    from shopping_checks import merge as merge_checks
+    added,checked=merge_checks(rows,raw)
+    stats["individual_price_checks"]=checked
+    stats["food_candidates"]+=added
+    stats["matched_products"]=len({r["id"] for r in rows if r["confidence"] in ("Barcode","Exact name","Brand + tokens","Reviewed label")})
+    stats["reviewed_label_products"]=len({r["id"] for r in rows if r["confidence"]=="Reviewed label"})
     for r in rows:
         if r["type"]==r["id"]:r["type"]=r["name"]
     stats["work_snack_products"]=len({r["id"] for r in rows if r["snack"]})
@@ -162,7 +169,6 @@ def build(snap=None):
     stats["nutrition_index_records"]=off["records"]
     stats["nutrition_index_imported_at"]=off.get("imported_at")
     # Keep persistent historical price observations, and normalized current nutrition/offer tables.
-    raw={str(p.get("id")):p for p in snap["products"]}
     con=sqlite3.connect(DB)
     con.executescript(SCHEMA)
     with con:
