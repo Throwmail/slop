@@ -1,15 +1,15 @@
 {
   "date": "2026-11-18",
-  "generated": "2026-12-08T14:12:39+00:00",
+  "generated": "2026-12-08T14:13:08+00:00",
   "stats": {
     "source_total": 10334,
     "store_products": 7623,
-    "food_candidates": 5227,
-    "ranked_products": 1552,
-    "matched_products": 54,
+    "food_candidates": 5228,
+    "ranked_products": 1553,
+    "matched_products": 55,
     "estimated_products": 1626,
     "unranked_products": 3675,
-    "reviewed_label_products": 20,
+    "reviewed_label_products": 21,
     "photo_review_candidates": 5183,
     "ranking_exclusions": {
       "Keyword-only nutrition not supported by product taxonomy": 109,
@@ -17,12 +17,12 @@
       "Package quantity not independently corroborated by product title": 30,
       "Nut or seed ingredient mistaken for whole food": 2
     },
-    "individual_price_checks": 20,
+    "individual_price_checks": 21,
     "work_snack_products": 86,
     "reference_groups": 68,
     "usda_estimated_products": 1382,
     "candidate_review_products": 325,
-    "ranked_matched_products": 53,
+    "ranked_matched_products": 54,
     "nutrition_database_status": "Loaded",
     "nutrition_index_records": 17974,
     "nutrition_index_imported_at": "2026-12-08T12:25:56+00:00"
@@ -733,10 +733,10 @@
       "work_snacks": 17
     },
     "AB": {
-      "discovered": 3249,
-      "protein_ranked": 846,
-      "nutrition_matches": 20,
-      "retailer_reviewed_labels": 0,
+      "discovered": 3250,
+      "protein_ranked": 847,
+      "nutrition_matches": 21,
+      "retailer_reviewed_labels": 1,
       "work_snacks": 50
     }
   }
