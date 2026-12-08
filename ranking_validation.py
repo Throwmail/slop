@@ -71,7 +71,7 @@ def work_snack(r,leaves):
     elif re.search(r"πουτιγκ|pudding|skyr|επιδoρπ|επιδορπ",n) and re.search(r"πρωτειν|protein|skyr",n) and r["unit"]=="g":
         if not 100<=individual<=350:return
         serving=min(w,individual);storage="Keep chilled"
-    elif r["unit"]=="ml" and (t=="Milk" or re.search(r"κεφιρ|kefir|protein.*(?:drink|shake)|ροφημ.{0,25}πρωτειν",n)):
+    elif r["unit"]=="ml" and (t in ("Milk","Protein shake") or re.search(r"κεφιρ|kefir|protein.*(?:drink|shake)|ροφημ.{0,25}πρωτειν",n)):
         if not 150<=individual<=500:return # not a family-size carton
         serving=min(w,individual);storage="Check label; keep chilled if required"
         if re.search(r"\buht\b|μακρασ διαρκειασ",n):storage="Shelf-stable unopened"
@@ -88,7 +88,7 @@ def work_snack(r,leaves):
     if r.get("confidence")=="Estimate" and t not in ("Peanuts","Almonds","Walnuts","Roasted chickpeas","Mixed nuts","Cashews","Pistachios","Hazelnuts","Pumpkin seeds","Sunflower seeds","Trail mix"):return
     p=r["protein"]*serving/100;k=r["kcal"]*serving/100
     # User's bulk: both macros matter per real-world serving.
-    if p<8 or k<150:return
+    if p<8 or (k<100 and p<15):return
     r.update(snack=True,shelf=storage.startswith("Shelf-stable"),snack_portion=round(serving,1),
              snack_protein=round(p,1),snack_kcal=round(k),snack_cost=round(r["price"]*serving/w,2),snack_storage=storage)
 
