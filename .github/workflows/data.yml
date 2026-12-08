@@ -12,6 +12,8 @@ on:
     paths:
       - 'pipeline.py'
       - 'build_data.py'
+      - 'reference_foods.py'
+      - 'matching.py'
       - 'reviewed_labels.json'
       - '.github/workflows/data.yml'
 permissions:
@@ -45,6 +47,13 @@ jobs:
           echo "BULK_STATE=$RUNNER_TEMP/bulk-state" >> "$GITHUB_ENV"
       - name: Test processing code
         run: python pipeline.py test
+      - name: Import small public-domain USDA reference once
+        run: |
+          set -euo pipefail
+          if test ! -s "$BULK_STATE/usda-reference.json"; then
+            curl --fail --location --connect-timeout 10 --max-time 60 --retry 1 --retry-max-time 65 --output "$RUNNER_TEMP/usda.zip" https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip
+            timeout 45 python -u pipeline.py import-usda "$RUNNER_TEMP/usda.zip"
+          fi
       - name: Refresh prices using existing nutrition index
         run: timeout 180 python -u pipeline.py
       - name: Persist validated state
@@ -53,7 +62,7 @@ jobs:
           cd "$BULK_STATE"
           git config user.name "budget-bulk[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add master.sqlite3 products.json
+          git add master.sqlite3 products.json usda-reference.json
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "Validated data refresh"
           git push origin HEAD:refs/heads/data
