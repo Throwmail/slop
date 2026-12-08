@@ -1,0 +1,9 @@
+{
+  "endpoint": "https://api.posokanei.gov.gr/products/barcode/{ean}",
+  "results": [
+    {
+      "barcode": "4056489789291",
+      "status": 403
+    }
+  ]
+}
