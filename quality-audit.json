@@ -1,15 +1,15 @@
 {
   "date": "2026-11-18",
-  "generated": "2026-12-08T13:45:28+00:00",
+  "generated": "2026-12-08T14:11:52+00:00",
   "stats": {
     "source_total": 10334,
     "store_products": 7623,
     "food_candidates": 5226,
     "ranked_products": 1551,
-    "matched_products": 45,
-    "estimated_products": 1634,
+    "matched_products": 51,
+    "estimated_products": 1628,
     "unranked_products": 3675,
-    "reviewed_label_products": 10,
+    "reviewed_label_products": 17,
     "photo_review_candidates": 5183,
     "ranking_exclusions": {
       "Keyword-only nutrition not supported by product taxonomy": 109,
@@ -17,12 +17,12 @@
       "Package quantity not independently corroborated by product title": 30,
       "Nut or seed ingredient mistaken for whole food": 2
     },
-    "individual_price_checks": 10,
+    "individual_price_checks": 17,
     "work_snack_products": 86,
     "reference_groups": 68,
-    "usda_estimated_products": 1390,
-    "candidate_review_products": 329,
-    "ranked_matched_products": 44,
+    "usda_estimated_products": 1384,
+    "candidate_review_products": 326,
+    "ranked_matched_products": 50,
     "nutrition_database_status": "Loaded",
     "nutrition_index_records": 17974,
     "nutrition_index_imported_at": "2026-12-08T12:25:56+00:00"
@@ -65,17 +65,17 @@
       "snack_storage": null
     },
     {
-      "name": "ΣΚΛΑΒΕΝΙΤΗΣ Φακές Ψιλές Εισαγωγής 500g",
+      "name": "ΣΚΛΑΒΕΝΙΤΗΣ Φακές ψιλές Εισαγωγής 500g",
       "type": "Lentils",
       "shop": "Sklavenitis",
       "price": 0.75,
-      "weight": 500.0,
+      "weight": 500,
       "protein": 25.4,
-      "kcal": 300.0,
+      "kcal": 300,
       "protein_eur": 169.333,
       "kcal_eur": 2000.0,
-      "confidence": "Exact name",
-      "price_date": "2026-11-18T00:00:00",
+      "confidence": "Reviewed label",
+      "price_date": "2026-12-06",
       "snack_portion": null,
       "snack_protein": null,
       "snack_kcal": null,
@@ -83,7 +83,7 @@
       "snack_storage": null
     },
     {
-      "name": "ΜΑΡΑΤΑ Σπαγγέτι Νο6 500g",
+      "name": "ΜΑΡΑΤΑ Μακαρόνια Νο2 για Παστίτσιο 500g",
       "type": "Pasta",
       "shop": "Sklavenitis",
       "price": 0.58,
@@ -319,15 +319,15 @@
       "snack_storage": "Shelf-stable"
     },
     {
-      "name": "ΜΑΡΑΤΑ Γιαούρτι Στραγγιστό 2% 1kg",
+      "name": "ΑΒ Γιαούρτι Στραγγιστό 2% Λιπαρά 1kg",
       "type": "Greek yogurt",
-      "shop": "Sklavenitis",
-      "price": 2.7,
+      "shop": "AB",
+      "price": 2.72,
       "weight": 1000.0,
       "protein": 9.95,
       "kcal": 73.0,
-      "protein_eur": 36.852,
-      "kcal_eur": 270.37,
+      "protein_eur": 36.581,
+      "kcal_eur": 268.382,
       "confidence": "USDA estimate",
       "price_date": "2026-11-18T00:00:00",
       "snack_portion": 250,
@@ -537,7 +537,7 @@
       "snack_storage": null
     },
     {
-      "name": "ΜΑΡΑΤΑ Σπαγγέτι Νο6 500g",
+      "name": "ΜΑΡΑΤΑ Μακαρόνια Νο2 για Παστίτσιο 500g",
       "type": "Pasta",
       "shop": "Sklavenitis",
       "price": 0.58,
@@ -609,17 +609,17 @@
       "snack_storage": null
     },
     {
-      "name": "ΣΚΛΑΒΕΝΙΤΗΣ Φακές Ψιλές Εισαγωγής 500g",
+      "name": "ΣΚΛΑΒΕΝΙΤΗΣ Φακές ψιλές Εισαγωγής 500g",
       "type": "Lentils",
       "shop": "Sklavenitis",
       "price": 0.75,
-      "weight": 500.0,
+      "weight": 500,
       "protein": 25.4,
-      "kcal": 300.0,
+      "kcal": 300,
       "protein_eur": 169.333,
       "kcal_eur": 2000.0,
-      "confidence": "Exact name",
-      "price_date": "2026-11-18T00:00:00",
+      "confidence": "Reviewed label",
+      "price_date": "2026-12-06",
       "snack_portion": null,
       "snack_protein": null,
       "snack_kcal": null,
@@ -721,8 +721,8 @@
     "Sklavenitis": {
       "discovered": 4135,
       "protein_ranked": 1106,
-      "nutrition_matches": 43,
-      "retailer_reviewed_labels": 10,
+      "nutrition_matches": 49,
+      "retailer_reviewed_labels": 17,
       "work_snacks": 77
     },
     "Lidl": {
