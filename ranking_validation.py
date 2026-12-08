@@ -52,12 +52,13 @@ def work_snack(r,leaves):
     if not w or w<=0 or r.get("protein_eur") is None or r.get("kcal_eur") is None:return
     if r.get("protein") is None or r.get("kcal") is None:return
     if re.search(r"κατεψυγ|frozen|για ψησιμο|για τηγαν|ωμο κοτοπου|raw chicken|cook before",n):return
+    if r["unit"]=="ml" and r.get("confidence")=="Estimate":return
     serving=None; storage=None
     # Prefer the actual individual unit size for wrapped multipacks.
     multi=re.search(r"(?<!\d)(\d{1,2})\s*[x×χ]\s*(\d+(?:[.,]\d+)?)\s*(g|gr|γρ|ml)\b",n)
     individual=num(multi[2]) if multi else w
     if t in ("Peanuts","Almonds","Walnuts","Roasted chickpeas","Mixed nuts","Cashews","Pistachios","Hazelnuts","Pumpkin seeds","Sunflower seeds","Trail mix"):
-        if re.search(r"με κελυφ|με φλουδ|αξεφλουδ|in.shell|unshelled|κριτσιν|χαλβα|μπαρ|βουτυρ|σοκολατ|breadstick|halva|butter",n):return
+        if re.search(r"με κελυφ|με φλουδ|αξεφλουδ|in.shell|unshelled|κριτσιν|χαλβα|μπαρ|βουτυρ|σοκολατ|δημητρ|γκρανολ|μουσλι|clusters|granola|muesli|cereal|breadstick|halva|butter",n):return
         serving=min(60,w);storage="Shelf-stable"
     elif t in ("Greek yogurt","Yogurt") and r["unit"]=="g":
         serving=min(250,individual if multi else w);storage="Keep chilled"
@@ -109,7 +110,9 @@ def apply(rows,products,categories):
             # Reject ingredient matches in composite foods rather than crediting
             # the entire pack with the ingredient's nutrition.
             nut_types={"Peanuts","Almonds","Sunflower seeds","Pumpkin seeds","Tahini","Walnuts","Peanut butter"}
-            if old in nut_types and re.search(r"κριτσιν|παξιμαδ|χαλβα|μπαρ|μπισκοτ|σοκολατ|breadstick|halva|cookie|cereal bar",name):
+            if r["confidence"]=="Estimate" and r["unit"]=="ml":
+                reason="Dry or solid reference cannot be applied to liquid nutrition"
+            elif old in nut_types and (re.search(r"κριτσιν|παξιμαδ|χαλβα|μπαρ|μπισκοτ|σοκολατ|δημητρ|γκρανολ|μουσλι|clusters|granola|muesli|cereal|breadstick|halva|cookie|κρουασαν|croissant|παγωτο",name) or any(x in leaves for x in ("cereal","children's cereal","whole grain cereals","granola","muesli","corn flakes","bar cereals","halva","croissants"))):
                 reason="Nut or seed ingredient mistaken for whole food"
             elif group!=ALIASES.get(old,old) and old not in ("Other / unclassified",) and not re.fullmatch(r"[a-f0-9]{32}",old or ""):
                 reason="Estimated food type disagrees with source taxonomy"
@@ -150,4 +153,6 @@ def self_test():
     x=dict(base,name="Roasted peanuts 200g",type="Peanuts",weight=200,protein=25,kcal=590);work_snack(x,[]);assert x["snack"] and x["shelf"]
     x=dict(base,name="Milk 1L",type="Milk",unit="ml",weight=1000,protein=3.4,kcal=65);work_snack(x,[]);assert not x["snack"]
     x=dict(base,name="Protein bar 4x50g",type="Protein bars",weight=200,protein=30,kcal=400);work_snack(x,[]);assert x["snack"] and x["snack_portion"]==50
+    x=dict(base,name="Cereal with almonds 325g",type="Almonds",weight=325,protein=21,kcal=580);work_snack(x,["cereal"]);assert not x["snack"]
+    x=dict(base,name="Kefir with oats 330ml",type="Oats",weight=330,unit="ml",protein=13,kcal=370,confidence="Estimate");work_snack(x,[]);assert not x["snack"]
     print("Ranking and work snack validation tests passed")
