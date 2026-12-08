@@ -1,14 +1,12 @@
 name: Refresh Budget Bulk data
 on:
   workflow_dispatch:
-    inputs:
-      nutrition:
-        description: Refresh the large Open Food Facts index too
-        type: boolean
-        default: false
   schedule:
     - cron: '35 5 * * *'
-    - cron: '15 3 1 * *'
+  workflow_run:
+    workflows: ["Import Greek nutrition index"]
+    types: [completed]
+    branches: [main]
   push:
     branches: [main]
     paths:
@@ -23,12 +21,14 @@ concurrency:
   cancel-in-progress: false
 jobs:
   refresh:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -45,12 +45,6 @@ jobs:
           echo "BULK_STATE=$RUNNER_TEMP/bulk-state" >> "$GITHUB_ENV"
       - name: Test processing code
         run: python pipeline.py test
-      - name: Refresh nutrition index (independent bounded import)
-        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.nutrition) || github.event.schedule == '15 3 1 * *' }}
-        run: |
-          set -euo pipefail
-          curl --fail --location --retry 1 --retry-max-time 420 --connect-timeout 15 --max-time 420 --output "$RUNNER_TEMP/off.tsv.gz" https://static.openfoodfacts.org/data/en.openfoodfacts.org.products.csv.gz
-          timeout 420 python -u pipeline.py import-off "$RUNNER_TEMP/off.tsv.gz"
       - name: Refresh prices using existing nutrition index
         run: timeout 180 python -u pipeline.py
       - name: Persist validated state
@@ -60,7 +54,6 @@ jobs:
           git config user.name "budget-bulk[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add master.sqlite3 products.json
-          if test -f off-gr.json.gz; then git add off-gr.json.gz; fi
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "Validated data refresh"
           git push origin HEAD:refs/heads/data
