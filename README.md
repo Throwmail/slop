@@ -8,7 +8,8 @@ https://throwmail.github.io/slop/
 ## Architecture
 - `main`: code, UI, reviewed label evidence registry.
 - `data`: persistent generated SQLite master database, compact Open Food Facts index (once imported), validated products.json.
-- Refresh Budget Bulk data: scheduled daily prices and monthly optional nutrition import; manual runs can enable nutrition import. Only this workflow writes data.
+- Refresh Budget Bulk data: scheduled daily prices and refresh after successful nutrition import; manual runs are price-only.
+- Import Greek nutrition index: scheduled monthly, manually runnable, also started on creation; downloads the complete export locally, extracts candidates and commits the compact index. Both state writers share a concurrency group.
 - Publish Budget Bulk website: reads the validated data branch and deploys a static site. No external nutrition queries.
 - Failed data refreshes do not replace the site. No user data or secrets are stored.
 
