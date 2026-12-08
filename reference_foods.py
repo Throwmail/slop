@@ -192,15 +192,20 @@ def apply(rows,products,categories,reference):
         n=norm(p.get("name"))
         if re.search(r"κονσερβ|\bτονοσ\b|σαρδελ|με κοκ|με οστ|με κελυφ|με φλουδ|in shell|bone.in",n):continue
         if "Package and unit price disagree" in r.get("note",""):continue
+        if w and group!="Eggs":
+            offers=[x for x in p.get("retailer_prices",[]) if x.get("retailer") in {"sklavenitis","lidl","ab_vasilopoulos"} and {"sklavenitis":"Sklavenitis","lidl":"Lidl","ab_vasilopoulos":"AB"}[x["retailer"]]==r["shop"] and num(x.get("price"))==r["price"]]
+            normalized=[num(x.get("price_normalized")) for x in offers]
+            normalized=[v for v in normalized if v is not None and v>0]
+            if normalized and not any(abs(r["price"]/(w/1000)-v)<=max(.1,v*.25) for v in normalized):continue
         mass=w;basis="100g";detail="USDA generic reference; not exact product label"
         if group=="Eggs":
             # EU M/L/XL/S are shell-on mass classes; conservative edible
             # mass estimates, not actual measured pack weight.
             count=re.search(r"(?<!\d)(\d{1,2})\s*(?:τεμ|τεμαχ|pcs|eggs|αυγα)\b",n)
-            size=re.search(r"\b(?:size|μεγεθοσ)\s*(xl|l|m|s)\b|\b(xl|large|medium|small|μεσα|μεσαια|μεγαλα|μικρα)\b",n)
+            size=re.search(r"\b(?:size|μεγεθοσ)\s*(xl|l|m|s|μ)\b|\b(xl|l|m|s|μ|large|medium|small|μεσα|μεσαια|μεγαλα|μικρα)\b",n)
             if not count or not size:continue
             size=next((v for v in size.groups() if v),"")
-            grams={"xl":65,"l":55,"large":55,"μεγαλα":55,"m":45,"medium":45,"μεσα":45,"μεσαια":45,"s":38,"small":38,"μικρα":38}.get(size)
+            grams={"xl":65,"l":55,"large":55,"μεγαλα":55,"m":45,"μ":45,"medium":45,"μεσα":45,"μεσαια":45,"s":38,"small":38,"μικρα":38}.get(size)
             if not grams or not 1<=int(count[1])<=30:continue
             mass=int(count[1])*grams;u="g";w=mass
             detail+="; edible egg mass estimated from count and size"
