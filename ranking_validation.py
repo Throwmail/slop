@@ -31,7 +31,7 @@ def canonical(p,leaves,old):
     if "cow yogurt" in leaves:return "Yogurt","Dairy"
     if "eggs" in leaves:return "Eggs","Eggs"
     g=next((BY_CATEGORY[x] for x in leaves if x in BY_CATEGORY),None)
-    if g and (old=="Other / unclassified" or re.fullmatch(r"[a-f0-9]{32}",old or "")): 
+    if g: 
         from reference_foods import RULE_BY_GROUP
         return ALIASES.get(g,g),RULE_BY_GROUP[g][1]
     return ALIASES.get(old,old),None
@@ -55,7 +55,14 @@ def apply(rows,products,categories):
         if not ranked:continue
         reason=None
         if estimated:
-            if old in ("White beans","Dry beans","Chickpeas","Lentils","Split peas") and (any(x.startswith("frozen ") for x in leaves) or re.search(r"φασολακ|κατεψυγ|frozen",name)):
+            # Reject ingredient matches in composite foods rather than crediting
+            # the entire pack with the ingredient's nutrition.
+            nut_types={"Peanuts","Almonds","Sunflower seeds","Pumpkin seeds","Tahini","Walnuts","Peanut butter"}
+            if old in nut_types and re.search(r"κριτσιν|παξιμαδ|χαλβα|μπαρ|μπισκοτ|σοκολατ|breadstick|halva|cookie|cereal bar",name):
+                reason="Nut or seed ingredient mistaken for whole food"
+            elif group!=ALIASES.get(old,old) and old not in ("Other / unclassified",) and not re.fullmatch(r"[a-f0-9]{32}",old or ""):
+                reason="Estimated food type disagrees with source taxonomy"
+            elif old in ("White beans","Dry beans","Chickpeas","Lentils","Split peas") and (any(x.startswith("frozen ") for x in leaves) or re.search(r"φασολακ|κατεψυγ|frozen",name)):
                 reason="Dry-food nutrition incompatible with frozen vegetables"
             elif old in ("White beans","Dry beans","Chickpeas","Lentils","Split peas","Pasta","Oats","Rice","Flour","Wheat flour") and re.search(r"κονσερβ|μαγειρεμ|σαλατ|ετοιμο|canned|cooked|salad|ready.to.eat",name):
                 reason="Dry-food estimate incompatible with prepared food"
@@ -82,4 +89,5 @@ def self_test():
     assert title_weight("TEST 10 φέτες")== (None,None)
     assert canonical({},["frozen green beans"],"White beans")==("Frozen green beans","Vegetables")
     assert canonical({},["lasagne","macarroni"],"abc")==("Pasta","Grains")
+    assert canonical({},["breadsticks"],"Sunflower seeds")==("Breadsticks","Snacks")
     print("Ranking validation tests passed")
