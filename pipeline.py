@@ -177,8 +177,8 @@ def build(snap=None):
             pid=r["id"]
             con.execute("INSERT INTO products VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name,raw_json=excluded.raw_json",(pid,r["name"],json.dumps(raw[pid],ensure_ascii=False)))
             con.execute("INSERT INTO offers VALUES(?,?,?,?,?)",(pid,r["shop"],r["price"],r.get("price_date"),json.dumps(r,ensure_ascii=False)))
-            d=(r.get("price_date") or snap["date"])[:10]
-            con.execute("INSERT INTO price_history VALUES(?,?,?,?,?) ON CONFLICT(product_id,shop,observed_date) DO UPDATE SET price=excluded.price,discount=excluded.discount",(pid,r["shop"],r["price"],d,int(r["discount"])))
+            d=(r.get("price_date") or "")[:10]
+            if d:con.execute("INSERT INTO price_history VALUES(?,?,?,?,?) ON CONFLICT(product_id,shop,observed_date) DO UPDATE SET price=excluded.price,discount=excluded.discount",(pid,r["shop"],r["price"],d,int(r["discount"])))
             con.execute("INSERT INTO nutrition VALUES(?,?,?,?,?,?,?) ON CONFLICT(product_id) DO UPDATE SET protein=excluded.protein,kcal=excluded.kcal,confidence=excluded.confidence,evidence_url=excluded.evidence_url,barcode=excluded.barcode,details=excluded.details",(pid,r["protein"],r["kcal"],r["confidence"],r.get("label_source"),r.get("barcode"),json.dumps({"needs_label":r.get("needs_label"),"images":r.get("images")},ensure_ascii=False)))
         con.execute("INSERT INTO metadata VALUES('price_date',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",(snap["date"],))
     if con.execute("PRAGMA integrity_check").fetchone()[0]!="ok":raise ValueError("SQLite integrity check failed")
@@ -187,10 +187,10 @@ def build(snap=None):
     atomic(PUBLIC,json.dumps(out,ensure_ascii=False,separators=(",",":")).encode())
     print(json.dumps(stats),flush=True)
     # Audit the real shopping results, rather than only counting products.
-    def top(metric,snack=False):
+    def top(metric,snack=False,confirmed=False):
         seen=set(); result=[]
         for r in sorted(rows,key=lambda x:-(x.get(metric) or 0)):
-            if (snack and not r["snack"]) or (r.get(metric) or 0)<=0 or r["type"] in seen:continue
+            if (confirmed and r["confidence"]!="Reviewed label") or (snack and not r["snack"]) or (r.get(metric) or 0)<=0 or r["type"] in seen:continue
             seen.add(r["type"])
             result.append({k:r.get(k) for k in ("name","type","shop","price","weight","protein","kcal","protein_eur","kcal_eur","confidence","price_date","snack_portion","snack_protein","snack_kcal","snack_cost","snack_storage")})
             if len(result)>=15:break
@@ -202,7 +202,7 @@ def build(snap=None):
                 raise ValueError("Invalid nutrition ratio: "+str(r["id"]))
     audit={"date":snap["date"],"generated":out["generated"],"stats":stats,
            "protein":top("protein_eur"),"snacks":top("protein_eur",True),
-           "calories":top("kcal_eur"),
+           "calories":top("kcal_eur"),"confirmed_protein":top("protein_eur",confirmed=True),"confirmed_snacks":top("protein_eur",True,True),"confirmed_calories":top("kcal_eur",confirmed=True),
            "by_store":{shop:{"discovered":len({r["id"] for r in rows if r["shop"]==shop}),
                               "protein_ranked":len({r["id"] for r in rows if r["shop"]==shop and (r["protein_eur"] or 0)>0}),
                               "nutrition_matches":len({r["id"] for r in rows if r["shop"]==shop and r["confidence"] in ("Barcode","Exact name","Brand + tokens","Reviewed label")}),
