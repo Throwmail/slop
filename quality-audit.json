@@ -1,15 +1,15 @@
 {
   "date": "2026-11-18",
-  "generated": "2026-12-08T14:22:16+00:00",
+  "generated": "2026-12-08T14:22:40+00:00",
   "stats": {
     "source_total": 10334,
     "store_products": 7623,
-    "food_candidates": 5240,
-    "ranked_products": 1568,
-    "matched_products": 73,
-    "estimated_products": 1622,
+    "food_candidates": 5246,
+    "ranked_products": 1574,
+    "matched_products": 75,
+    "estimated_products": 1621,
     "unranked_products": 3672,
-    "reviewed_label_products": 39,
+    "reviewed_label_products": 41,
     "photo_review_candidates": 5183,
     "ranking_exclusions": {
       "Keyword-only nutrition not supported by product taxonomy": 109,
@@ -17,12 +17,12 @@
       "Package quantity not independently corroborated by product title": 30,
       "Nut or seed ingredient mistaken for whole food": 2
     },
-    "individual_price_checks": 39,
-    "work_snack_products": 104,
+    "individual_price_checks": 46,
+    "work_snack_products": 108,
     "reference_groups": 68,
-    "usda_estimated_products": 1380,
+    "usda_estimated_products": 1379,
     "candidate_review_products": 325,
-    "ranked_matched_products": 72,
+    "ranked_matched_products": 74,
     "nutrition_database_status": "Loaded",
     "nutrition_index_records": 17974,
     "nutrition_index_imported_at": "2026-12-08T12:25:56+00:00"
@@ -227,6 +227,24 @@
       "snack_storage": null
     },
     {
+      "name": "MARIBEL Φυστικοβούτυρο Απαλό 454g",
+      "type": "Peanut butter",
+      "shop": "Lidl",
+      "price": 2.79,
+      "weight": 454,
+      "protein": 29.2,
+      "kcal": 661,
+      "protein_eur": 47.515,
+      "kcal_eur": 1075.606,
+      "confidence": "Barcode-linked label",
+      "price_date": "2026-12-06",
+      "snack_portion": null,
+      "snack_protein": null,
+      "snack_kcal": null,
+      "snack_cost": null,
+      "snack_storage": null
+    },
+    {
       "name": "ΑΒ ΕΠΙΛΟΓΗ Ψωμί Τοστ Σταρένιο 680g",
       "type": "Bread",
       "shop": "AB",
@@ -279,24 +297,6 @@
       "snack_kcal": null,
       "snack_cost": null,
       "snack_storage": null
-    },
-    {
-      "name": "MILBONA Ένταμ 40% σε Φέτες 350g",
-      "type": "Edam",
-      "shop": "Lidl",
-      "price": 1.99,
-      "weight": 350.0,
-      "protein": 24.99,
-      "kcal": 357.0,
-      "protein_eur": 43.952,
-      "kcal_eur": 627.889,
-      "confidence": "USDA estimate",
-      "price_date": "2026-11-18T00:00:00",
-      "snack_portion": null,
-      "snack_protein": null,
-      "snack_kcal": null,
-      "snack_cost": null,
-      "snack_storage": null
     }
   ],
   "snacks": [
@@ -316,6 +316,24 @@
       "snack_protein": 16.2,
       "snack_kcal": 356,
       "snack_cost": 0.26,
+      "snack_storage": "Shelf-stable"
+    },
+    {
+      "name": "BALLY NUTS Ηλιόσπορος Ψίχα Χωρίς αλάτι 180g",
+      "type": "Sunflower seeds",
+      "shop": "Sklavenitis",
+      "price": 1,
+      "weight": 180,
+      "protein": 21.6,
+      "kcal": 584,
+      "protein_eur": 38.88,
+      "kcal_eur": 1051.2,
+      "confidence": "Reviewed label",
+      "price_date": null,
+      "snack_portion": 60,
+      "snack_protein": 13.0,
+      "snack_kcal": 350,
+      "snack_cost": 0.33,
       "snack_storage": "Shelf-stable"
     },
     {
@@ -391,6 +409,24 @@
       "snack_storage": "Keep chilled"
     },
     {
+      "name": "NUTRI VALLEY Protein Bar 30% Φράουλα 80g",
+      "type": "Protein bars",
+      "shop": "Lidl",
+      "price": 1.1,
+      "weight": 80,
+      "protein": 30,
+      "kcal": 389,
+      "protein_eur": 21.818,
+      "kcal_eur": 282.909,
+      "confidence": "Barcode-linked label",
+      "price_date": "2026-11-29",
+      "snack_portion": 80,
+      "snack_protein": 24.0,
+      "snack_kcal": 311,
+      "snack_cost": 1.1,
+      "snack_storage": "Shelf-stable"
+    },
+    {
       "name": "ΣΕΡΓΑΛ Φρέσκο Γάλα 1,5% Λιπαρά 500ml",
       "type": "Milk",
       "shop": "Sklavenitis",
@@ -461,24 +497,6 @@
       "snack_kcal": 174,
       "snack_cost": 1.6,
       "snack_storage": "Keep chilled"
-    },
-    {
-      "name": "MILLHOUSE Protein Μπάρες Ξηρών Καρπών με Σοκολάτα Γάλακτος 4x35g",
-      "type": "Protein bars",
-      "shop": "Sklavenitis",
-      "price": 2.65,
-      "weight": 140,
-      "protein": 24.51,
-      "kcal": 478,
-      "protein_eur": 12.949,
-      "kcal_eur": 252.528,
-      "confidence": "Reviewed label",
-      "price_date": "2026-12-07",
-      "snack_portion": 35.0,
-      "snack_protein": 8.6,
-      "snack_kcal": 167,
-      "snack_cost": 0.66,
-      "snack_storage": "Shelf-stable"
     },
     {
       "name": "ΣΚΛΑΒΕΝΙΤΗΣ Αμύγδαλα Ψίχα Ωμά Ελληνικά 200g",
@@ -953,6 +971,24 @@
       "snack_storage": null
     },
     {
+      "name": "BALLY NUTS Ηλιόσπορος Ψίχα Χωρίς αλάτι 180g",
+      "type": "Sunflower seeds",
+      "shop": "Sklavenitis",
+      "price": 1,
+      "weight": 180,
+      "protein": 21.6,
+      "kcal": 584,
+      "protein_eur": 38.88,
+      "kcal_eur": 1051.2,
+      "confidence": "Reviewed label",
+      "price_date": null,
+      "snack_portion": 60,
+      "snack_protein": 13.0,
+      "snack_kcal": 350,
+      "snack_cost": 0.33,
+      "snack_storage": "Shelf-stable"
+    },
+    {
       "name": "ΜΑΡΑΤΑ Φιστικοβούτυρο Απαλό 350g",
       "type": "Peanut butter",
       "shop": "Sklavenitis",
@@ -1023,24 +1059,6 @@
       "snack_kcal": 347,
       "snack_cost": 0.72,
       "snack_storage": "Shelf-stable"
-    },
-    {
-      "name": "ΑΒ Γιαούρτι Αγελάδος 2% Λιπαρά 3x200g",
-      "type": "Yogurt",
-      "shop": "AB",
-      "price": 1.38,
-      "weight": 600,
-      "protein": 4.2,
-      "kcal": 56,
-      "protein_eur": 18.261,
-      "kcal_eur": 243.478,
-      "confidence": "Reviewed label",
-      "price_date": "2026-12-07",
-      "snack_portion": 200.0,
-      "snack_protein": 8.4,
-      "snack_kcal": 112,
-      "snack_cost": 0.46,
-      "snack_storage": "Keep chilled"
     }
   ],
   "confirmed_snacks": [
@@ -1060,6 +1078,24 @@
       "snack_protein": 16.2,
       "snack_kcal": 356,
       "snack_cost": 0.26,
+      "snack_storage": "Shelf-stable"
+    },
+    {
+      "name": "BALLY NUTS Ηλιόσπορος Ψίχα Χωρίς αλάτι 180g",
+      "type": "Sunflower seeds",
+      "shop": "Sklavenitis",
+      "price": 1,
+      "weight": 180,
+      "protein": 21.6,
+      "kcal": 584,
+      "protein_eur": 38.88,
+      "kcal_eur": 1051.2,
+      "confidence": "Reviewed label",
+      "price_date": null,
+      "snack_portion": 60,
+      "snack_protein": 13.0,
+      "snack_kcal": 350,
+      "snack_cost": 0.33,
       "snack_storage": "Shelf-stable"
     },
     {
@@ -1371,6 +1407,24 @@
       "snack_storage": null
     },
     {
+      "name": "BALLY NUTS Ηλιόσπορος Ψίχα Χωρίς αλάτι 180g",
+      "type": "Sunflower seeds",
+      "shop": "Sklavenitis",
+      "price": 1,
+      "weight": 180,
+      "protein": 21.6,
+      "kcal": 584,
+      "protein_eur": 38.88,
+      "kcal_eur": 1051.2,
+      "confidence": "Reviewed label",
+      "price_date": null,
+      "snack_portion": 60,
+      "snack_protein": 13.0,
+      "snack_kcal": 350,
+      "snack_cost": 0.33,
+      "snack_storage": "Shelf-stable"
+    },
+    {
       "name": "ΣΚΛΑΒΕΝΙΤΗΣ Φάβα Εισαγωγής 500g",
       "type": "Split peas",
       "shop": "Sklavenitis",
@@ -1477,47 +1531,29 @@
       "snack_kcal": 353,
       "snack_cost": 1.17,
       "snack_storage": "Shelf-stable"
-    },
-    {
-      "name": "MILLHOUSE Protein Μπάρες Ξηρών Καρπών με Σοκολάτα Γάλακτος 4x35g",
-      "type": "Protein bars",
-      "shop": "Sklavenitis",
-      "price": 2.65,
-      "weight": 140,
-      "protein": 24.51,
-      "kcal": 478,
-      "protein_eur": 12.949,
-      "kcal_eur": 252.528,
-      "confidence": "Reviewed label",
-      "price_date": "2026-12-07",
-      "snack_portion": 35.0,
-      "snack_protein": 8.6,
-      "snack_kcal": 167,
-      "snack_cost": 0.66,
-      "snack_storage": "Shelf-stable"
     }
   ],
   "by_store": {
     "Sklavenitis": {
-      "discovered": 4145,
-      "protein_ranked": 1119,
-      "nutrition_matches": 66,
-      "retailer_reviewed_labels": 34,
-      "work_snacks": 94
+      "discovered": 4147,
+      "protein_ranked": 1121,
+      "nutrition_matches": 68,
+      "retailer_reviewed_labels": 36,
+      "work_snacks": 96
     },
     "Lidl": {
-      "discovered": 810,
-      "protein_ranked": 221,
+      "discovered": 813,
+      "protein_ranked": 224,
       "nutrition_matches": 5,
       "retailer_reviewed_labels": 0,
-      "work_snacks": 18
+      "work_snacks": 19
     },
     "AB": {
-      "discovered": 3253,
-      "protein_ranked": 850,
+      "discovered": 3254,
+      "protein_ranked": 851,
       "nutrition_matches": 25,
       "retailer_reviewed_labels": 5,
-      "work_snacks": 57
+      "work_snacks": 58
     }
   }
 }
