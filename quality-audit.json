@@ -1,23 +1,24 @@
 {
   "date": "2026-11-18",
-  "generated": "2026-12-08T12:51:41+00:00",
+  "generated": "2026-12-08T12:52:26+00:00",
   "stats": {
     "source_total": 10334,
     "store_products": 7623,
     "food_candidates": 5218,
-    "ranked_products": 1576,
+    "ranked_products": 1572,
     "matched_products": 35,
     "estimated_products": 1634,
-    "unranked_products": 3642,
+    "unranked_products": 3646,
     "reviewed_label_products": 0,
     "photo_review_candidates": 5183,
     "ranking_exclusions": {
-      "Nut or seed ingredient mistaken for whole food": 20,
+      "Nut or seed ingredient mistaken for whole food": 23,
       "Estimated food type disagrees with source taxonomy": 62,
       "Package quantity not independently corroborated by product title": 31,
-      "Dry-food nutrition incompatible with frozen vegetables": 2
+      "Dry-food nutrition incompatible with frozen vegetables": 2,
+      "Dry or solid reference cannot be applied to liquid nutrition": 4
     },
-    "work_snack_products": 54,
+    "work_snack_products": 51,
     "reference_groups": 68,
     "usda_estimated_products": 1390,
     "candidate_review_products": 329,
@@ -318,24 +319,6 @@
       "snack_storage": "Keep chilled"
     },
     {
-      "name": "ΦΑΡΜΑ ΚΟΥΚΑΚΗ Κεφίρ Μπανάνα Βρώμη & Μέλι Χωρίς Γλουτένη 330ml",
-      "type": "Oats",
-      "shop": "Sklavenitis",
-      "price": 1.4,
-      "weight": 330.0,
-      "protein": 13,
-      "kcal": 370,
-      "protein_eur": 30.643,
-      "kcal_eur": 872.143,
-      "confidence": "Estimate",
-      "price_date": "2026-11-18T00:00:00",
-      "snack_portion": 330.0,
-      "snack_protein": 42.9,
-      "snack_kcal": 1221,
-      "snack_cost": 1.4,
-      "snack_storage": "Check label; keep chilled if required"
-    },
-    {
       "name": "ΣΕΡΓΑΛ Φρέσκο Γάλα 1,5% Λιπαρά 500ml",
       "type": "Milk",
       "shop": "Sklavenitis",
@@ -354,24 +337,6 @@
       "snack_storage": "Check label; keep chilled if required"
     },
     {
-      "name": "CLUSTERS Δημητριακά με Αμύγδαλα 325g",
-      "type": "Almonds",
-      "shop": "Sklavenitis",
-      "price": 3.52,
-      "weight": 325.0,
-      "protein": 21,
-      "kcal": 580,
-      "protein_eur": 19.389,
-      "kcal_eur": 535.511,
-      "confidence": "Estimate",
-      "price_date": "2026-11-18T00:00:00",
-      "snack_portion": 60,
-      "snack_protein": 12.6,
-      "snack_kcal": 348,
-      "snack_cost": 0.65,
-      "snack_storage": "Shelf-stable"
-    },
-    {
       "name": "ΑΒ Γιαούρτι Αγελαδινό 2% 240g",
       "type": "Yogurt",
       "shop": "AB",
@@ -388,6 +353,42 @@
       "snack_kcal": 151,
       "snack_cost": 0.65,
       "snack_storage": "Keep chilled"
+    },
+    {
+      "name": "ΔΕΛΤΑ Vitaline Go Protein Επιδόρπιο Γιαουρτιού Μπανάνα Βρώμη Αμύγδαλο Σιτάρι & Chia 2x170gr",
+      "type": "Oats",
+      "shop": "Sklavenitis",
+      "price": 2.73,
+      "weight": 340.0,
+      "protein": 13,
+      "kcal": 370,
+      "protein_eur": 16.19,
+      "kcal_eur": 460.806,
+      "confidence": "Estimate",
+      "price_date": "2026-11-18T00:00:00",
+      "snack_portion": 170.0,
+      "snack_protein": 22.1,
+      "snack_kcal": 629,
+      "snack_cost": 1.36,
+      "snack_storage": "Keep chilled"
+    },
+    {
+      "name": "JACOBS  Καφές Φίλτρου Καραμελωμένο Αμύγδαλο 250g",
+      "type": "Almonds",
+      "shop": "Sklavenitis",
+      "price": 5.74,
+      "weight": 250.0,
+      "protein": 21,
+      "kcal": 580,
+      "protein_eur": 9.146,
+      "kcal_eur": 252.613,
+      "confidence": "Estimate",
+      "price_date": "2026-11-18T00:00:00",
+      "snack_portion": 60,
+      "snack_protein": 12.6,
+      "snack_kcal": 348,
+      "snack_cost": 1.38,
+      "snack_storage": "Shelf-stable"
     }
   ],
   "calories": [
@@ -665,10 +666,10 @@
   "by_store": {
     "Sklavenitis": {
       "discovered": 4127,
-      "protein_ranked": 1123,
+      "protein_ranked": 1119,
       "nutrition_matches": 33,
       "retailer_reviewed_labels": 0,
-      "work_snacks": 48
+      "work_snacks": 45
     },
     "Lidl": {
       "discovered": 810,
@@ -679,10 +680,10 @@
     },
     "AB": {
       "discovered": 3249,
-      "protein_ranked": 872,
+      "protein_ranked": 869,
       "nutrition_matches": 20,
       "retailer_reviewed_labels": 0,
-      "work_snacks": 36
+      "work_snacks": 34
     }
   }
 }
