@@ -136,8 +136,9 @@ def build(snap=None):
     added,checked=merge_checks(rows,raw)
     stats["individual_price_checks"]=checked
     stats["food_candidates"]+=added
-    stats["matched_products"]=len({r["id"] for r in rows if r["confidence"] in ("Barcode","Exact name","Brand + tokens","Reviewed label")})
+    stats["matched_products"]=len({r["id"] for r in rows if r["confidence"] in ("Barcode","Exact name","Brand + tokens","Reviewed label","Barcode-linked label")})
     stats["reviewed_label_products"]=len({r["id"] for r in rows if r["confidence"]=="Reviewed label"})
+    stats["barcode_linked_products"]=len({r["id"] for r in rows if r["confidence"]=="Barcode-linked label"})
     for r in rows:
         if r["type"]==r["id"]:r["type"]=r["name"]
     stats["work_snack_products"]=len({r["id"] for r in rows if r["snack"]})
@@ -151,7 +152,7 @@ def build(snap=None):
         if r["confidence"] in ("Estimate","USDA estimate","Unknown") and r["id"] in candidates:
             r["match_candidates"]=candidates[r["id"]]
     stats["candidate_review_products"]=len({r["id"] for r in rows if r.get("match_candidates")})
-    stats["ranked_matched_products"]=len({r["id"] for r in rows if r["confidence"] in ("Barcode","Exact name","Brand + tokens","Reviewed label") and (r["protein_eur"] is not None or r["kcal_eur"] is not None)})
+    stats["ranked_matched_products"]=len({r["id"] for r in rows if r["confidence"] in ("Barcode","Exact name","Brand + tokens","Reviewed label","Barcode-linked label") and (r["protein_eur"] is not None or r["kcal_eur"] is not None)})
     # retain only the cheapest source quote for each product/store; never conflate shops
     unique={}
     for r in rows:
@@ -190,7 +191,7 @@ def build(snap=None):
     def top(metric,snack=False,confirmed=False):
         seen=set(); result=[]
         for r in sorted(rows,key=lambda x:-(x.get(metric) or 0)):
-            if (confirmed and r["confidence"]!="Reviewed label") or (snack and not r["snack"]) or (r.get(metric) or 0)<=0 or r["type"] in seen:continue
+            if (confirmed and r["confidence"] not in ("Reviewed label","Barcode-linked label")) or (snack and not r["snack"]) or (r.get(metric) or 0)<=0 or r["type"] in seen:continue
             seen.add(r["type"])
             result.append({k:r.get(k) for k in ("name","type","shop","price","weight","protein","kcal","protein_eur","kcal_eur","confidence","price_date","snack_portion","snack_protein","snack_kcal","snack_cost","snack_storage")})
             if len(result)>=15:break
@@ -205,8 +206,9 @@ def build(snap=None):
            "calories":top("kcal_eur"),"confirmed_protein":top("protein_eur",confirmed=True),"confirmed_snacks":top("protein_eur",True,True),"confirmed_calories":top("kcal_eur",confirmed=True),
            "by_store":{shop:{"discovered":len({r["id"] for r in rows if r["shop"]==shop}),
                               "protein_ranked":len({r["id"] for r in rows if r["shop"]==shop and (r["protein_eur"] or 0)>0}),
-                              "nutrition_matches":len({r["id"] for r in rows if r["shop"]==shop and r["confidence"] in ("Barcode","Exact name","Brand + tokens","Reviewed label")}),
+                              "nutrition_matches":len({r["id"] for r in rows if r["shop"]==shop and r["confidence"] in ("Barcode","Exact name","Brand + tokens","Reviewed label","Barcode-linked label")}),
                               "retailer_reviewed_labels":len({r["id"] for r in rows if r["shop"]==shop and r["confidence"]=="Reviewed label"}),
+                              "barcode_linked_labels":len({r["id"] for r in rows if r["shop"]==shop and r["confidence"]=="Barcode-linked label"}),
                               "work_snacks":len({r["id"] for r in rows if r["shop"]==shop and r["snack"]})}
                        for shop in ("Sklavenitis","Lidl","AB")}}
     atomic(STATE/"quality-audit.json",json.dumps(audit,ensure_ascii=False,indent=2).encode())
