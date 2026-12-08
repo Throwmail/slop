@@ -103,7 +103,26 @@ def build(snap=None):
     if snap is None: snap=snapshot()
     bycode,byname,off=load_index()
     labels=json.loads(pathlib.Path("reviewed_labels.json").read_text(encoding="utf-8"))
-    rows,stats=make_rows(snap,bycode,byname,labels)
+    from matching import build_lookup,candidates_for
+    candidates={}
+    proposed={}
+    if INDEX.exists():
+        with gzip.open(INDEX,"rt",encoding="utf-8") as f: entries=json.load(f)["rows"]
+        lookup=build_lookup(entries)
+        for p in snap["products"]:
+            pid=str(p.get("id"));w,u=weight(p)
+            if not w or not p.get("brand"):continue
+            rec,review=candidates_for(p,lookup)
+            if rec:
+                # The existing row builder still requires a unique weight/unit match.
+                proposed[pid]=rec
+            if review:candidates[pid]=review
+    rows,stats=make_rows(snap,bycode,byname,labels,proposed)
+    for r in rows:
+        if r["confidence"] in ("Estimate","Unknown") and r["id"] in candidates:
+            r["match_candidates"]=candidates[r["id"]]
+    stats["candidate_review_products"]=len({r["id"] for r in rows if r.get("match_candidates")})
+    stats["ranked_matched_products"]=len({r["id"] for r in rows if r["confidence"] in ("Barcode","Exact name","Brand + tokens","Reviewed label") and (r["protein_eur"] is not None or r["kcal_eur"] is not None)})
     # retain only the cheapest source quote for each product/store; never conflate shops
     unique={}
     for r in rows:
@@ -143,6 +162,8 @@ if __name__=="__main__":
     if len(sys.argv)>1 and sys.argv[1]=="import-off":import_off(sys.argv[2])
     elif len(sys.argv)>1 and sys.argv[1]=="test":
         self_test()
+        from matching import self_test as match_test
+        match_test()
         assert package(None,None,"500 g")== (500,"g")
         assert package(None,None,"2 x 500 g")== (None,None)
         assert package("0.5","l","")== (500,"ml")
