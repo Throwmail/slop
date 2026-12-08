@@ -1,6 +1,6 @@
 {
   "date": "2026-11-18",
-  "generated": "2026-12-08T12:51:14+00:00",
+  "generated": "2026-12-08T12:51:41+00:00",
   "stats": {
     "source_total": 10334,
     "store_products": 7623,
@@ -17,6 +17,7 @@
       "Package quantity not independently corroborated by product title": 31,
       "Dry-food nutrition incompatible with frozen vegetables": 2
     },
+    "work_snack_products": 54,
     "reference_groups": 68,
     "usda_estimated_products": 1390,
     "candidate_review_products": 329,
@@ -37,7 +38,12 @@
       "protein_eur": 241.579,
       "kcal_eur": 3526.316,
       "confidence": "USDA estimate",
-      "price_date": "2026-11-18T00:00:00"
+      "price_date": "2026-11-18T00:00:00",
+      "snack_portion": null,
+      "snack_protein": null,
+      "snack_kcal": null,
+      "snack_cost": null,
+      "snack_storage": null
     },
     {
       "name": "ΑΒ ΕΠΙΛΟΓΗ Αλεύρι για Όλες τις Χρήσεις 3kg",
@@ -50,7 +56,12 @@
       "protein_eur": 194.906,
       "kcal_eur": 6867.925,
       "confidence": "USDA estimate",
-      "price_date": "2026-11-18T00:00:00"
+      "price_date": "2026-11-18T00:00:00",
+      "snack_portion": null,
+      "snack_protein": null,
+      "snack_kcal": null,
+      "snack_cost": null,
+      "snack_storage": null
     },
     {
       "name": "ΣΚΛΑΒΕΝΙΤΗΣ Φακές Ψιλές Εισαγωγής 500g",
@@ -63,7 +74,12 @@
       "protein_eur": 169.333,
       "kcal_eur": 2000.0,
       "confidence": "Exact name",
-      "price_date": "2026-11-18T00:00:00"
+      "price_date": "2026-11-18T00:00:00",
+      "snack_portion": null,
+      "snack_protein": null,
+      "snack_kcal": null,
+      "snack_cost": null,
+      "snack_storage": null
     },
     {
       "name": "ΜΑΡΑΤΑ Σπαγγέτι Νο6 500g",
@@ -76,7 +92,12 @@
       "protein_eur": 112.414,
       "kcal_eur": 3198.276,
       "confidence": "USDA estimate",
-      "price_date": "2026-11-18T00:00:00"
+      "price_date": "2026-11-18T00:00:00",
+      "snack_portion": null,
+      "snack_protein": null,
+      "snack_kcal": null,
+      "snack_cost": null,
+      "snack_storage": null
     },
     {
       "name": "ΝΩΜΑ Φάβα Θεσσαλίας 500g",
@@ -89,7 +110,12 @@
       "protein_eur": 80.537,
       "kcal_eur": 1140.94,
       "confidence": "Estimate",
-      "price_date": "2026-11-18T00:00:00"
+      "price_date": "2026-11-18T00:00:00",
+      "snack_portion": null,
+      "snack_protein": null,
+      "snack_kcal": null,
+      "snack_cost": null,
+      "snack_storage": null
     },
     {
       "name": "GUSTONA ΡΕΒΙΘΙΑ ΧΟΝ 500ΓΡ ΕΙΣΑΓ",
@@ -102,7 +128,12 @@
       "protein_eur": 78.731,
       "kcal_eur": 1453.846,
       "confidence": "USDA estimate",
-      "price_date": "2026-11-18T00:00:00"
+      "price_date": "2026-11-18T00:00:00",
+      "snack_portion": null,
+      "snack_protein": null,
+      "snack_kcal": null,
+      "snack_cost": null,
+      "snack_storage": null
     },
     {
       "name": "EMMA  Νιφάδες Βρώμης 500g",
@@ -115,7 +146,12 @@
       "protein_eur": 68.421,
       "kcal_eur": 1947.368,
       "confidence": "Estimate",
-      "price_date": "2026-11-18T00:00:00"
+      "price_date": "2026-11-18T00:00:00",
+      "snack_portion": null,
+      "snack_protein": null,
+      "snack_kcal": null,
+      "snack_cost": null,
+      "snack_storage": null
     },
     {
       "name": "ΝΩΜΑ Ρύζι Καρολίνα Σερρών 1kg",
@@ -128,7 +164,12 @@
       "protein_eur": 58.824,
       "kcal_eur": 2983.193,
       "confidence": "Estimate",
-      "price_date": "2026-11-18T00:00:00"
+      "price_date": "2026-11-18T00:00:00",
+      "snack_portion": null,
+      "snack_protein": null,
+      "snack_kcal": null,
+      "snack_cost": null,
+      "snack_storage": null
     },
     {
       "name": "ΑΒ ΕΠΙΛΟΓΗ ΣΟΥΒ ΠΙΤΕΣ ΣΙΤΟΥ 820ΓΡ",
@@ -141,7 +182,12 @@
       "protein_eur": 55.274,
       "kcal_eur": 1670.37,
       "confidence": "USDA estimate",
-      "price_date": "2026-11-18T00:00:00"
+      "price_date": "2026-11-18T00:00:00",
+      "snack_portion": null,
+      "snack_protein": null,
+      "snack_kcal": null,
+      "snack_cost": null,
+      "snack_storage": null
     },
     {
       "name": "ΑΒ ΕΠΙΛΟΓΗ Ψωμί Τοστ Σταρένιο 680g",
@@ -154,7 +200,12 @@
       "protein_eur": 47.442,
       "kcal_eur": 1468.062,
       "confidence": "USDA estimate",
-      "price_date": "2026-11-18T00:00:00"
+      "price_date": "2026-11-18T00:00:00",
+      "snack_portion": null,
+      "snack_protein": null,
+      "snack_kcal": null,
+      "snack_cost": null,
+      "snack_storage": null
     },
     {
       "name": "MILBONA Γκούντα Τριμμένη 300g",
@@ -167,7 +218,12 @@
       "protein_eur": 45.345,
       "kcal_eur": 647.273,
       "confidence": "USDA estimate",
-      "price_date": "2026-11-18T00:00:00"
+      "price_date": "2026-11-18T00:00:00",
+      "snack_portion": null,
+      "snack_protein": null,
+      "snack_kcal": null,
+      "snack_cost": null,
+      "snack_storage": null
     },
     {
       "name": "MILBONA Ένταμ 40% σε Φέτες 350g",
@@ -180,7 +236,12 @@
       "protein_eur": 43.952,
       "kcal_eur": 627.889,
       "confidence": "USDA estimate",
-      "price_date": "2026-11-18T00:00:00"
+      "price_date": "2026-11-18T00:00:00",
+      "snack_portion": null,
+      "snack_protein": null,
+      "snack_kcal": null,
+      "snack_cost": null,
+      "snack_storage": null
     },
     {
       "name": "ΜΑΝΝΑ Καλαμποκάλευρο 500g",
@@ -193,7 +254,12 @@
       "protein_eur": 38.5,
       "kcal_eur": 2005.556,
       "confidence": "USDA estimate",
-      "price_date": "2026-11-18T00:00:00"
+      "price_date": "2026-11-18T00:00:00",
+      "snack_portion": null,
+      "snack_protein": null,
+      "snack_kcal": null,
+      "snack_cost": null,
+      "snack_storage": null
     },
     {
       "name": "ΑΦΟΙ ΧΑΪΤΟΓΛΟΥ Φυστικοβούτυρο Απαλό Χωρίς Γλουτένη 680g",
@@ -206,7 +272,12 @@
       "protein_eur": 37.946,
       "kcal_eur": 910.714,
       "confidence": "Estimate",
-      "price_date": "2026-11-18T00:00:00"
+      "price_date": "2026-11-18T00:00:00",
+      "snack_portion": null,
+      "snack_protein": null,
+      "snack_kcal": null,
+      "snack_cost": null,
+      "snack_storage": null
     },
     {
       "name": "GMUNDNER MILCH Γάλα Υψηλής Παστερίωσης Πλήρες 1lt",
@@ -219,7 +290,12 @@
       "protein_eur": 37.293,
       "kcal_eur": 722.184,
       "confidence": "USDA estimate",
-      "price_date": "2026-11-18T00:00:00"
+      "price_date": "2026-11-18T00:00:00",
+      "snack_portion": null,
+      "snack_protein": null,
+      "snack_kcal": null,
+      "snack_cost": null,
+      "snack_storage": null
     }
   ],
   "snacks": [
@@ -234,7 +310,12 @@
       "protein_eur": 36.852,
       "kcal_eur": 270.37,
       "confidence": "USDA estimate",
-      "price_date": "2026-11-18T00:00:00"
+      "price_date": "2026-11-18T00:00:00",
+      "snack_portion": 250,
+      "snack_protein": 24.9,
+      "snack_kcal": 182,
+      "snack_cost": 0.68,
+      "snack_storage": "Keep chilled"
     },
     {
       "name": "ΦΑΡΜΑ ΚΟΥΚΑΚΗ Κεφίρ Μπανάνα Βρώμη & Μέλι Χωρίς Γλουτένη 330ml",
@@ -247,7 +328,12 @@
       "protein_eur": 30.643,
       "kcal_eur": 872.143,
       "confidence": "Estimate",
-      "price_date": "2026-11-18T00:00:00"
+      "price_date": "2026-11-18T00:00:00",
+      "snack_portion": 330.0,
+      "snack_protein": 42.9,
+      "snack_kcal": 1221,
+      "snack_cost": 1.4,
+      "snack_storage": "Check label; keep chilled if required"
     },
     {
       "name": "ΣΕΡΓΑΛ Φρέσκο Γάλα 1,5% Λιπαρά 500ml",
@@ -260,7 +346,12 @@
       "protein_eur": 20.232,
       "kcal_eur": 306.548,
       "confidence": "USDA estimate",
-      "price_date": "2026-11-18T00:00:00"
+      "price_date": "2026-11-18T00:00:00",
+      "snack_portion": 500.0,
+      "snack_protein": 17.0,
+      "snack_kcal": 258,
+      "snack_cost": 0.84,
+      "snack_storage": "Check label; keep chilled if required"
     },
     {
       "name": "CLUSTERS Δημητριακά με Αμύγδαλα 325g",
@@ -273,7 +364,12 @@
       "protein_eur": 19.389,
       "kcal_eur": 535.511,
       "confidence": "Estimate",
-      "price_date": "2026-11-18T00:00:00"
+      "price_date": "2026-11-18T00:00:00",
+      "snack_portion": 60,
+      "snack_protein": 12.6,
+      "snack_kcal": 348,
+      "snack_cost": 0.65,
+      "snack_storage": "Shelf-stable"
     },
     {
       "name": "ΑΒ Γιαούρτι Αγελαδινό 2% 240g",
@@ -286,7 +382,12 @@
       "protein_eur": 19.385,
       "kcal_eur": 232.615,
       "confidence": "USDA estimate",
-      "price_date": "2026-11-18T00:00:00"
+      "price_date": "2026-11-18T00:00:00",
+      "snack_portion": 240.0,
+      "snack_protein": 12.6,
+      "snack_kcal": 151,
+      "snack_cost": 0.65,
+      "snack_storage": "Keep chilled"
     }
   ],
   "calories": [
@@ -301,7 +402,12 @@
       "protein_eur": 194.906,
       "kcal_eur": 6867.925,
       "confidence": "USDA estimate",
-      "price_date": "2026-11-18T00:00:00"
+      "price_date": "2026-11-18T00:00:00",
+      "snack_portion": null,
+      "snack_protein": null,
+      "snack_kcal": null,
+      "snack_cost": null,
+      "snack_storage": null
     },
     {
       "name": "CRISTAL Ζάχαρη Λευκή Κρυσταλλική 1kg",
@@ -314,7 +420,12 @@
       "protein_eur": 0.0,
       "kcal_eur": 5450.704,
       "confidence": "USDA estimate",
-      "price_date": "2026-11-18T00:00:00"
+      "price_date": "2026-11-18T00:00:00",
+      "snack_portion": null,
+      "snack_protein": null,
+      "snack_kcal": null,
+      "snack_cost": null,
+      "snack_storage": null
     },
     {
       "name": "GUSTONA Ηλιέλαιο 5lt",
@@ -327,7 +438,12 @@
       "protein_eur": 0.0,
       "kcal_eur": 4544.859,
       "confidence": "USDA estimate",
-      "price_date": "2026-11-18T00:00:00"
+      "price_date": "2026-11-18T00:00:00",
+      "snack_portion": null,
+      "snack_protein": null,
+      "snack_kcal": null,
+      "snack_cost": null,
+      "snack_storage": null
     },
     {
       "name": "VITA D'OR  Αραβοσιτέλαιο  5lt",
@@ -340,7 +456,12 @@
       "protein_eur": 0.0,
       "kcal_eur": 3760.331,
       "confidence": "USDA estimate",
-      "price_date": "2026-11-18T00:00:00"
+      "price_date": "2026-11-18T00:00:00",
+      "snack_portion": null,
+      "snack_protein": null,
+      "snack_kcal": null,
+      "snack_cost": null,
+      "snack_storage": null
     },
     {
       "name": "ΕΠΙΛΟΓΗΣ Φασόλια Μέτρια Great Northern 1kg",
@@ -353,7 +474,12 @@
       "protein_eur": 241.579,
       "kcal_eur": 3526.316,
       "confidence": "USDA estimate",
-      "price_date": "2026-11-18T00:00:00"
+      "price_date": "2026-11-18T00:00:00",
+      "snack_portion": null,
+      "snack_protein": null,
+      "snack_kcal": null,
+      "snack_cost": null,
+      "snack_storage": null
     },
     {
       "name": "ΜΑΡΑΤΑ Σπαγγέτι Νο6 500g",
@@ -366,7 +492,12 @@
       "protein_eur": 112.414,
       "kcal_eur": 3198.276,
       "confidence": "USDA estimate",
-      "price_date": "2026-11-18T00:00:00"
+      "price_date": "2026-11-18T00:00:00",
+      "snack_portion": null,
+      "snack_protein": null,
+      "snack_kcal": null,
+      "snack_cost": null,
+      "snack_storage": null
     },
     {
       "name": "ΝΩΜΑ Ρύζι Καρολίνα Σερρών 1kg",
@@ -379,7 +510,12 @@
       "protein_eur": 58.824,
       "kcal_eur": 2983.193,
       "confidence": "Estimate",
-      "price_date": "2026-11-18T00:00:00"
+      "price_date": "2026-11-18T00:00:00",
+      "snack_portion": null,
+      "snack_protein": null,
+      "snack_kcal": null,
+      "snack_cost": null,
+      "snack_storage": null
     },
     {
       "name": "PYRENEO Πυρηνέλαιο 4lt",
@@ -392,7 +528,12 @@
       "protein_eur": 0.0,
       "kcal_eur": 2477.105,
       "confidence": "USDA estimate",
-      "price_date": "2026-11-18T00:00:00"
+      "price_date": "2026-11-18T00:00:00",
+      "snack_portion": null,
+      "snack_protein": null,
+      "snack_kcal": null,
+      "snack_cost": null,
+      "snack_storage": null
     },
     {
       "name": "ΜΑΝΝΑ Καλαμποκάλευρο 500g",
@@ -405,7 +546,12 @@
       "protein_eur": 38.5,
       "kcal_eur": 2005.556,
       "confidence": "USDA estimate",
-      "price_date": "2026-11-18T00:00:00"
+      "price_date": "2026-11-18T00:00:00",
+      "snack_portion": null,
+      "snack_protein": null,
+      "snack_kcal": null,
+      "snack_cost": null,
+      "snack_storage": null
     },
     {
       "name": "ΣΚΛΑΒΕΝΙΤΗΣ Φακές Ψιλές Εισαγωγής 500g",
@@ -418,7 +564,12 @@
       "protein_eur": 169.333,
       "kcal_eur": 2000.0,
       "confidence": "Exact name",
-      "price_date": "2026-11-18T00:00:00"
+      "price_date": "2026-11-18T00:00:00",
+      "snack_portion": null,
+      "snack_protein": null,
+      "snack_kcal": null,
+      "snack_cost": null,
+      "snack_storage": null
     },
     {
       "name": "EMMA  Νιφάδες Βρώμης 500g",
@@ -431,7 +582,12 @@
       "protein_eur": 68.421,
       "kcal_eur": 1947.368,
       "confidence": "Estimate",
-      "price_date": "2026-11-18T00:00:00"
+      "price_date": "2026-11-18T00:00:00",
+      "snack_portion": null,
+      "snack_protein": null,
+      "snack_kcal": null,
+      "snack_cost": null,
+      "snack_storage": null
     },
     {
       "name": "ΑΒ ΕΠΙΛΟΓΗ ΣΟΥΒ ΠΙΤΕΣ ΣΙΤΟΥ 820ΓΡ",
@@ -444,7 +600,12 @@
       "protein_eur": 55.274,
       "kcal_eur": 1670.37,
       "confidence": "USDA estimate",
-      "price_date": "2026-11-18T00:00:00"
+      "price_date": "2026-11-18T00:00:00",
+      "snack_portion": null,
+      "snack_protein": null,
+      "snack_kcal": null,
+      "snack_cost": null,
+      "snack_storage": null
     },
     {
       "name": "KITBIS ΜΠΙΣΚΟΤΑ ΠΤΙ ΜΠΕΡ 225G",
@@ -457,7 +618,12 @@
       "protein_eur": 18.844,
       "kcal_eur": 1641.797,
       "confidence": "USDA estimate",
-      "price_date": "2026-11-18T00:00:00"
+      "price_date": "2026-11-18T00:00:00",
+      "snack_portion": null,
+      "snack_protein": null,
+      "snack_kcal": null,
+      "snack_cost": null,
+      "snack_storage": null
     },
     {
       "name": "ΑΒ ΕΠΙΛΟΓΗ Ψωμί Τοστ Σταρένιο 680g",
@@ -470,7 +636,12 @@
       "protein_eur": 47.442,
       "kcal_eur": 1468.062,
       "confidence": "USDA estimate",
-      "price_date": "2026-11-18T00:00:00"
+      "price_date": "2026-11-18T00:00:00",
+      "snack_portion": null,
+      "snack_protein": null,
+      "snack_kcal": null,
+      "snack_cost": null,
+      "snack_storage": null
     },
     {
       "name": "GUSTONA ΡΕΒΙΘΙΑ ΧΟΝ 500ΓΡ ΕΙΣΑΓ",
@@ -483,21 +654,35 @@
       "protein_eur": 78.731,
       "kcal_eur": 1453.846,
       "confidence": "USDA estimate",
-      "price_date": "2026-11-18T00:00:00"
+      "price_date": "2026-11-18T00:00:00",
+      "snack_portion": null,
+      "snack_protein": null,
+      "snack_kcal": null,
+      "snack_cost": null,
+      "snack_storage": null
     }
   ],
   "by_store": {
     "Sklavenitis": {
       "discovered": 4127,
-      "protein_ranked": 1123
+      "protein_ranked": 1123,
+      "nutrition_matches": 33,
+      "retailer_reviewed_labels": 0,
+      "work_snacks": 48
     },
     "Lidl": {
       "discovered": 810,
-      "protein_ranked": 223
+      "protein_ranked": 223,
+      "nutrition_matches": 5,
+      "retailer_reviewed_labels": 0,
+      "work_snacks": 10
     },
     "AB": {
       "discovered": 3249,
-      "protein_ranked": 872
+      "protein_ranked": 872,
+      "nutrition_matches": 20,
+      "retailer_reviewed_labels": 0,
+      "work_snacks": 36
     }
   }
 }
