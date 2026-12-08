@@ -62,7 +62,7 @@ jobs:
           cd "$BULK_STATE"
           git config user.name "budget-bulk[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add master.sqlite3 products.json usda-reference.json
+          git add master.sqlite3 products.json usda-reference.json quality-audit.json
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "Validated data refresh"
           git push origin HEAD:refs/heads/data
