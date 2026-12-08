@@ -1,22 +1,24 @@
 {
   "date": "2026-11-18",
-  "generated": "2026-12-08T12:45:33+00:00",
+  "generated": "2026-12-08T12:47:50+00:00",
   "stats": {
     "source_total": 10334,
     "store_products": 7623,
     "food_candidates": 5218,
-    "ranked_products": 1620,
+    "ranked_products": 1576,
     "matched_products": 35,
     "estimated_products": 1634,
-    "unranked_products": 3598,
+    "unranked_products": 3642,
     "reviewed_label_products": 0,
     "photo_review_candidates": 5183,
     "ranking_exclusions": {
-      "Dry-food nutrition incompatible with frozen vegetables": 14,
-      "Package quantity not independently corroborated by product title": 31
+      "Nut or seed ingredient mistaken for whole food": 20,
+      "Estimated food type disagrees with source taxonomy": 62,
+      "Package quantity not independently corroborated by product title": 31,
+      "Dry-food nutrition incompatible with frozen vegetables": 2
     },
     "reference_groups": 68,
-    "usda_estimated_products": 1409,
+    "usda_estimated_products": 1390,
     "candidate_review_products": 329,
     "ranked_matched_products": 34,
     "nutrition_database_status": "Loaded",
@@ -155,19 +157,6 @@
       "price_date": "2026-11-18T00:00:00"
     },
     {
-      "name": "ΜΑΡΑΤΑ Κριτσίνια Σίτου με Ηλιόσπορο 400g",
-      "type": "Sunflower seeds",
-      "shop": "Sklavenitis",
-      "price": 1.85,
-      "weight": 400.0,
-      "protein": 21,
-      "kcal": 580,
-      "protein_eur": 45.405,
-      "kcal_eur": 1254.054,
-      "confidence": "Estimate",
-      "price_date": "2026-11-18T00:00:00"
-    },
-    {
       "name": "MILBONA Γκούντα Τριμμένη 300g",
       "type": "Gouda",
       "shop": "Lidl",
@@ -218,6 +207,19 @@
       "kcal_eur": 910.714,
       "confidence": "Estimate",
       "price_date": "2026-11-18T00:00:00"
+    },
+    {
+      "name": "GMUNDNER MILCH Γάλα Υψηλής Παστερίωσης Πλήρες 1lt",
+      "type": "Milk",
+      "shop": "Sklavenitis",
+      "price": 0.87,
+      "weight": 1000.0,
+      "protein": 3.24,
+      "kcal": 62.8,
+      "protein_eur": 37.293,
+      "kcal_eur": 722.184,
+      "confidence": "USDA estimate",
+      "price_date": "2026-11-18T00:00:00"
     }
   ],
   "snacks": [
@@ -245,19 +247,6 @@
       "protein_eur": 47.442,
       "kcal_eur": 1468.062,
       "confidence": "USDA estimate",
-      "price_date": "2026-11-18T00:00:00"
-    },
-    {
-      "name": "ΜΑΡΑΤΑ Κριτσίνια Σίτου με Ηλιόσπορο 400g",
-      "type": "Sunflower seeds",
-      "shop": "Sklavenitis",
-      "price": 1.85,
-      "weight": 400.0,
-      "protein": 21,
-      "kcal": 580,
-      "protein_eur": 45.405,
-      "kcal_eur": 1254.054,
-      "confidence": "Estimate",
       "price_date": "2026-11-18T00:00:00"
     },
     {
@@ -323,19 +312,6 @@
       "protein_eur": 36.852,
       "kcal_eur": 270.37,
       "confidence": "USDA estimate",
-      "price_date": "2026-11-18T00:00:00"
-    },
-    {
-      "name": "ΓΛΥΚΑΝΘΗ Χαλβάς Royal με Αμύγδαλα 800g",
-      "type": "Almonds",
-      "shop": "Lidl",
-      "price": 4.99,
-      "weight": 800.0,
-      "protein": 21,
-      "kcal": 580,
-      "protein_eur": 33.667,
-      "kcal_eur": 929.86,
-      "confidence": "Estimate",
       "price_date": "2026-11-18T00:00:00"
     },
     {
@@ -413,6 +389,32 @@
       "kcal": 393.0,
       "protein_eur": 25.079,
       "kcal_eur": 365.581,
+      "confidence": "USDA estimate",
+      "price_date": "2026-11-18T00:00:00"
+    },
+    {
+      "name": "ΓΑΛΠΟ Γιαούρτι Αγελάδος 2% 3x200g",
+      "type": "Yogurt",
+      "shop": "Lidl",
+      "price": 1.35,
+      "weight": 600.0,
+      "protein": 5.25,
+      "kcal": 63.0,
+      "protein_eur": 23.333,
+      "kcal_eur": 280.0,
+      "confidence": "USDA estimate",
+      "price_date": "2026-11-18T00:00:00"
+    },
+    {
+      "name": "ΑΒ ΕΠΙΛΟΓΗ Σαλάμι Αέρος Μίνι 300g",
+      "type": "Salami",
+      "shop": "AB",
+      "price": 2.99,
+      "weight": 300.0,
+      "protein": 21.75,
+      "kcal": 392.5,
+      "protein_eur": 21.823,
+      "kcal_eur": 393.813,
       "confidence": "USDA estimate",
       "price_date": "2026-11-18T00:00:00"
     }
@@ -617,15 +619,15 @@
   "by_store": {
     "Sklavenitis": {
       "discovered": 4127,
-      "protein_ranked": 1160
+      "protein_ranked": 1123
     },
     "Lidl": {
       "discovered": 810,
-      "protein_ranked": 226
+      "protein_ranked": 223
     },
     "AB": {
       "discovered": 3249,
-      "protein_ranked": 902
+      "protein_ranked": 872
     }
   }
 }
