@@ -128,6 +128,11 @@ def build(snap=None):
                         {c["category_id"]:c for c in snap["categories"]["categories"]},reference)
     else:
         print("USDA reference file not available; retaining existing fallback estimates",flush=True)
+    from ranking_validation import apply as validate_rankings
+    stats["ranking_exclusions"]=validate_rankings(rows,{str(p["id"]):p for p in snap["products"]},
+                        {c["category_id"]:c for c in snap["categories"]["categories"]})
+    for r in rows:
+        if r["type"]==r["id"]:r["type"]=r["name"]
     stats["reference_groups"]=len(reference) if reference_path.exists() else 0
     ranked={r["id"] for r in rows if r["protein_eur"] is not None or r["kcal_eur"] is not None}
     stats["ranked_products"]=len(ranked)
@@ -206,6 +211,8 @@ if __name__=="__main__":
         self_test()
         from matching import self_test as match_test
         match_test()
+        from ranking_validation import self_test as rank_test
+        rank_test()
         assert package(None,None,"500 g")== (500,"g")
         assert package(None,None,"2 x 500 g")== (None,None)
         assert package("0.5","l","")== (500,"ml")
