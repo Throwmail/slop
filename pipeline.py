@@ -174,6 +174,28 @@ def build(snap=None):
     out={"date":snap["date"],"generated":now(),"stats":stats,"rows":rows}
     atomic(PUBLIC,json.dumps(out,ensure_ascii=False,separators=(",",":")).encode())
     print(json.dumps(stats),flush=True)
+    # Audit the real shopping results, rather than only counting products.
+    def top(metric,snack=False):
+        seen=set(); result=[]
+        for r in sorted(rows,key=lambda x:-(x.get(metric) or 0)):
+            if (snack and not r["snack"]) or (r.get(metric) or 0)<=0 or r["type"] in seen:continue
+            seen.add(r["type"])
+            result.append({k:r.get(k) for k in ("name","type","shop","price","weight","protein","kcal","protein_eur","kcal_eur","confidence","price_date")})
+            if len(result)>=15:break
+        return result
+    for r in rows:
+        for field in ("protein_eur","kcal_eur"):
+            v=r.get(field)
+            if v is not None and (not isinstance(v,(int,float)) or not 0<=v<=100000):
+                raise ValueError("Invalid nutrition ratio: "+str(r["id"]))
+    audit={"date":snap["date"],"generated":out["generated"],"stats":stats,
+           "protein":top("protein_eur"),"snacks":top("protein_eur",True),
+           "calories":top("kcal_eur"),
+           "by_store":{shop:{"discovered":len({r["id"] for r in rows if r["shop"]==shop}),
+                              "protein_ranked":len({r["id"] for r in rows if r["shop"]==shop and (r["protein_eur"] or 0)>0})}
+                       for shop in ("Sklavenitis","Lidl","AB")}}
+    atomic(STATE/"quality-audit.json",json.dumps(audit,ensure_ascii=False,indent=2).encode())
+    print("Top protein groups:",json.dumps(audit["protein"],ensure_ascii=False),flush=True)
 if __name__=="__main__":
     if len(sys.argv)>1 and sys.argv[1]=="import-usda":
         from reference_foods import make_reference
