@@ -39,12 +39,19 @@ def merge(rows,products):
         if latest and (latest.get("price_date") or "")[:10]>(date or ""):
             price=latest["price"];date=latest["price_date"];source=None;discount=latest["discount"]
         p=e["protein"];k=e["kcal"];w=e["weight"]
+        if e.get("weight_basis")=="drained":
+            assert e["unit"]=="g" and e["net_weight"]>=w>0
+            # The declaration and edible mass use the same drained basis.
+            # Never substitute a gross or net can weight.
         row=dict(id=pid,name=e["name"],type=e["type"],category=e["category"],shop=e["shop"],price=price,
             weight=w,unit=e["unit"],protein=p,kcal=k,protein_eur=round(p*w/100/price,3),
             kcal_eur=round(k*w/100/price,3),cost30=round(30*price/(p*w/100),3) if p else None,
             confidence="Barcode-linked label" if linked else "Reviewed label",barcode=e.get("barcode"),note=("Barcode-linked community label via GoodCart; not independently inspected. " if linked else "Individually checked declaration. ")+"Price is an indexed observation, not live stock",
             discount=discount,price_date=date,price_source=source,price_age_note=e.get("price_age_note") if source else None,checked_at=e["checked_at"],images=[],
             label_source=e["label_source"],needs_label=False,validation="Barcode-linked product declaration" if linked else "Product-specific declaration")
+        if e.get("weight_basis")=="drained":
+            row["weight_basis"]="drained";row["net_weight"]=e["net_weight"]
+            row["note"]+="; calculated from "+str(w)+"g drained weight, not "+str(e["net_weight"])+"g net contents"
         work_snack(row,[])
         if row["snack"] and e.get("storage") in ("Keep chilled","Shelf-stable","Shelf-stable unopened","Shelf-stable unopened; refrigerate after opening"):
             row["snack_storage"]=e["storage"]
