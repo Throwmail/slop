@@ -1,15 +1,15 @@
 {
   "date": "2026-11-18",
-  "generated": "2026-12-08T13:44:44+00:00",
+  "generated": "2026-12-08T13:45:09+00:00",
   "stats": {
     "source_total": 10334,
     "store_products": 7623,
-    "food_candidates": 5224,
-    "ranked_products": 1548,
-    "matched_products": 42,
+    "food_candidates": 5226,
+    "ranked_products": 1551,
+    "matched_products": 45,
     "estimated_products": 1634,
-    "unranked_products": 3676,
-    "reviewed_label_products": 7,
+    "unranked_products": 3675,
+    "reviewed_label_products": 10,
     "photo_review_candidates": 5183,
     "ranking_exclusions": {
       "Keyword-only nutrition not supported by product taxonomy": 109,
@@ -17,12 +17,12 @@
       "Package quantity not independently corroborated by product title": 30,
       "Nut or seed ingredient mistaken for whole food": 2
     },
-    "individual_price_checks": 7,
-    "work_snack_products": 55,
+    "individual_price_checks": 10,
+    "work_snack_products": 57,
     "reference_groups": 68,
     "usda_estimated_products": 1390,
     "candidate_review_products": 329,
-    "ranked_matched_products": 41,
+    "ranked_matched_products": 44,
     "nutrition_database_status": "Loaded",
     "nutrition_index_records": 17974,
     "nutrition_index_imported_at": "2026-12-08T12:25:56+00:00"
@@ -701,11 +701,11 @@
   ],
   "by_store": {
     "Sklavenitis": {
-      "discovered": 4133,
-      "protein_ranked": 1103,
-      "nutrition_matches": 40,
-      "retailer_reviewed_labels": 7,
-      "work_snacks": 49
+      "discovered": 4135,
+      "protein_ranked": 1106,
+      "nutrition_matches": 43,
+      "retailer_reviewed_labels": 10,
+      "work_snacks": 51
     },
     "Lidl": {
       "discovered": 810,
