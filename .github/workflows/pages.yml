@@ -1,43 +1,44 @@
-name: Build and publish Budget Bulk GR
+name: Publish Budget Bulk website
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths:
-      - 'build_data.py'
       - 'site/**'
       - '.github/workflows/pages.yml'
-  schedule:
-    - cron: '35 5 * * *'
+  workflow_run:
+    workflows: ["Refresh Budget Bulk data"]
+    types: [completed]
+    branches: [main]
 permissions:
   contents: read
   pages: write
   id-token: write
 concurrency:
   group: budget-bulk-pages
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
-  build:
+  publish:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: pip install 'duckdb>=1.2,<2'
-      - run: python build_data.py
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
+    timeout-minutes: 5
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Use last validated dataset
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin refs/heads/data
+          git show FETCH_HEAD:products.json > site/products.json
+          python -c 'import json; d=json.load(open("site/products.json")); assert d["rows"] and d["stats"]["ranked_products"] > 0'
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
