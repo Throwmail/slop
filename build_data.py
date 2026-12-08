@@ -161,7 +161,8 @@ def reviewed_label(p, labels, unit):
         return None
     return protein,kcal,label["source_url"]
 
-def make_rows(snap, bycode, byname, labels=None):
+def make_rows(snap, bycode, byname, labels=None, proposed=None):
+    proposed=proposed or {}
     labels=labels or {}
     rows=[]; store_ids=set(); food_ids=set(); rejected=0
     categories=snap.get("categories",{}).get("categories",[])
@@ -188,9 +189,13 @@ def make_rows(snap, bycode, byname, labels=None):
         typ,cat,protein,kcal,snack,shelf=cls
         w,u=weight(p)
         code=barcode(p); record=bycode.get(code); confidence="Barcode" if record else "Unknown"
-        if not record and w:
+        if not record and w and u=="g":
             candidates={v[0]:v for v in byname.get(key(p.get("name")),[]) if v[3] and abs(v[3]-w)<1 and v[4]==u}
             if len(candidates)==1: record=next(iter(candidates.values()));confidence="Exact name"
+        if not record and pid in proposed and u=="g":
+            record=proposed[pid];confidence="Brand + tokens"
+        if record and u=="ml":
+            record=None;confidence="Unknown"
         if record:
             code,protein,kcal,_,_=record
         elif protein is not None or kcal is not None:
@@ -217,7 +222,7 @@ def make_rows(snap, bycode, byname, labels=None):
             energy=kcal*usable/100 if kcal is not None and usable else None
             rows.append(dict(id=pid,name=p.get("name",""),type=typ if cat!="Other / unclassified" else pid,category=cat,shop=SHOPS[r["retailer"]],price=price,weight=w,unit=u,protein=protein,kcal=kcal,protein_eur=round(total/price,3) if total is not None else None,kcal_eur=round(energy/price,3) if energy is not None else None,cost30=round(30*price/total,3) if total else None,confidence=confidence,barcode=code,note=note,snack=snack,shelf=shelf,discount=bool(r.get("is_discount")),price_date=r.get("last_updated"),images=images,label_source=evidence,needs_label=confidence in ("Estimate","Unknown") or protein is None or kcal is None))
     ranked={r["id"] for r in rows if r["protein_eur"] is not None or r["kcal_eur"] is not None}
-    matched={r["id"] for r in rows if r["confidence"] in ("Barcode","Exact name","Reviewed label")}
+    matched={r["id"] for r in rows if r["confidence"] in ("Barcode","Exact name","Brand + tokens","Reviewed label")}
     estimated={r["id"] for r in rows if r["confidence"]=="Estimate"}
     return rows,dict(source_total=len(snap["products"]),store_products=len(store_ids),food_candidates=len(food_ids),ranked_products=len(ranked),matched_products=len(matched),estimated_products=len(estimated),unranked_products=len(food_ids-ranked),reviewed_label_products=len({r["id"] for r in rows if r["confidence"]=="Reviewed label"}),photo_review_candidates=len({r["id"] for r in rows if r["needs_label"] and r["images"]}))
 def self_test():
