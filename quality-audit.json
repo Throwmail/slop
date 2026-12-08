@@ -1,24 +1,23 @@
 {
   "date": "2026-11-18",
-  "generated": "2026-12-08T12:52:26+00:00",
+  "generated": "2026-12-08T12:53:18+00:00",
   "stats": {
     "source_total": 10334,
     "store_products": 7623,
     "food_candidates": 5218,
-    "ranked_products": 1572,
+    "ranked_products": 1541,
     "matched_products": 35,
     "estimated_products": 1634,
-    "unranked_products": 3646,
+    "unranked_products": 3677,
     "reviewed_label_products": 0,
     "photo_review_candidates": 5183,
     "ranking_exclusions": {
-      "Nut or seed ingredient mistaken for whole food": 23,
-      "Estimated food type disagrees with source taxonomy": 62,
-      "Package quantity not independently corroborated by product title": 31,
-      "Dry-food nutrition incompatible with frozen vegetables": 2,
-      "Dry or solid reference cannot be applied to liquid nutrition": 4
+      "Keyword-only nutrition not supported by product taxonomy": 109,
+      "Estimated food type disagrees with source taxonomy": 29,
+      "Package quantity not independently corroborated by product title": 30,
+      "Nut or seed ingredient mistaken for whole food": 2
     },
-    "work_snack_products": 51,
+    "work_snack_products": 49,
     "reference_groups": 68,
     "usda_estimated_products": 1390,
     "candidate_review_products": 329,
@@ -129,24 +128,6 @@
       "protein_eur": 78.731,
       "kcal_eur": 1453.846,
       "confidence": "USDA estimate",
-      "price_date": "2026-11-18T00:00:00",
-      "snack_portion": null,
-      "snack_protein": null,
-      "snack_kcal": null,
-      "snack_cost": null,
-      "snack_storage": null
-    },
-    {
-      "name": "EMMA  Νιφάδες Βρώμης 500g",
-      "type": "Oats",
-      "shop": "AB",
-      "price": 0.95,
-      "weight": 500.0,
-      "protein": 13,
-      "kcal": 370,
-      "protein_eur": 68.421,
-      "kcal_eur": 1947.368,
-      "confidence": "Estimate",
       "price_date": "2026-11-18T00:00:00",
       "snack_portion": null,
       "snack_protein": null,
@@ -297,6 +278,24 @@
       "snack_kcal": null,
       "snack_cost": null,
       "snack_storage": null
+    },
+    {
+      "name": "ΜΑΡΑΤΑ Γιαούρτι Στραγγιστό 2% 1kg",
+      "type": "Greek yogurt",
+      "shop": "Sklavenitis",
+      "price": 2.7,
+      "weight": 1000.0,
+      "protein": 9.95,
+      "kcal": 73.0,
+      "protein_eur": 36.852,
+      "kcal_eur": 270.37,
+      "confidence": "USDA estimate",
+      "price_date": "2026-11-18T00:00:00",
+      "snack_portion": 250,
+      "snack_protein": 24.9,
+      "snack_kcal": 182,
+      "snack_cost": 0.68,
+      "snack_storage": "Keep chilled"
     }
   ],
   "snacks": [
@@ -353,42 +352,6 @@
       "snack_kcal": 151,
       "snack_cost": 0.65,
       "snack_storage": "Keep chilled"
-    },
-    {
-      "name": "ΔΕΛΤΑ Vitaline Go Protein Επιδόρπιο Γιαουρτιού Μπανάνα Βρώμη Αμύγδαλο Σιτάρι & Chia 2x170gr",
-      "type": "Oats",
-      "shop": "Sklavenitis",
-      "price": 2.73,
-      "weight": 340.0,
-      "protein": 13,
-      "kcal": 370,
-      "protein_eur": 16.19,
-      "kcal_eur": 460.806,
-      "confidence": "Estimate",
-      "price_date": "2026-11-18T00:00:00",
-      "snack_portion": 170.0,
-      "snack_protein": 22.1,
-      "snack_kcal": 629,
-      "snack_cost": 1.36,
-      "snack_storage": "Keep chilled"
-    },
-    {
-      "name": "JACOBS  Καφές Φίλτρου Καραμελωμένο Αμύγδαλο 250g",
-      "type": "Almonds",
-      "shop": "Sklavenitis",
-      "price": 5.74,
-      "weight": 250.0,
-      "protein": 21,
-      "kcal": 580,
-      "protein_eur": 9.146,
-      "kcal_eur": 252.613,
-      "confidence": "Estimate",
-      "price_date": "2026-11-18T00:00:00",
-      "snack_portion": 60,
-      "snack_protein": 12.6,
-      "snack_kcal": 348,
-      "snack_cost": 1.38,
-      "snack_storage": "Shelf-stable"
     }
   ],
   "calories": [
@@ -573,24 +536,6 @@
       "snack_storage": null
     },
     {
-      "name": "EMMA  Νιφάδες Βρώμης 500g",
-      "type": "Oats",
-      "shop": "AB",
-      "price": 0.95,
-      "weight": 500.0,
-      "protein": 13,
-      "kcal": 370,
-      "protein_eur": 68.421,
-      "kcal_eur": 1947.368,
-      "confidence": "Estimate",
-      "price_date": "2026-11-18T00:00:00",
-      "snack_portion": null,
-      "snack_protein": null,
-      "snack_kcal": null,
-      "snack_cost": null,
-      "snack_storage": null
-    },
-    {
       "name": "ΑΒ ΕΠΙΛΟΓΗ ΣΟΥΒ ΠΙΤΕΣ ΣΙΤΟΥ 820ΓΡ",
       "type": "Pita bread",
       "shop": "AB",
@@ -661,29 +606,47 @@
       "snack_kcal": null,
       "snack_cost": null,
       "snack_storage": null
+    },
+    {
+      "name": "ΝΩΜΑ Φάβα Θεσσαλίας 500g",
+      "type": "Split peas",
+      "shop": "Lidl",
+      "price": 1.49,
+      "weight": 500.0,
+      "protein": 24,
+      "kcal": 340,
+      "protein_eur": 80.537,
+      "kcal_eur": 1140.94,
+      "confidence": "Estimate",
+      "price_date": "2026-11-18T00:00:00",
+      "snack_portion": null,
+      "snack_protein": null,
+      "snack_kcal": null,
+      "snack_cost": null,
+      "snack_storage": null
     }
   ],
   "by_store": {
     "Sklavenitis": {
       "discovered": 4127,
-      "protein_ranked": 1119,
+      "protein_ranked": 1096,
       "nutrition_matches": 33,
       "retailer_reviewed_labels": 0,
-      "work_snacks": 45
+      "work_snacks": 43
     },
     "Lidl": {
       "discovered": 810,
-      "protein_ranked": 223,
+      "protein_ranked": 221,
       "nutrition_matches": 5,
       "retailer_reviewed_labels": 0,
       "work_snacks": 10
     },
     "AB": {
       "discovered": 3249,
-      "protein_ranked": 869,
+      "protein_ranked": 846,
       "nutrition_matches": 20,
       "retailer_reviewed_labels": 0,
-      "work_snacks": 34
+      "work_snacks": 32
     }
   }
 }
