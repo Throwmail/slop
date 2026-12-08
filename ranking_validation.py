@@ -41,6 +41,55 @@ def reject(r,reason):
     r["note"]=reason+"; "+(r.get("note") or "nutrition needs verification")
     r["validation"]="Unranked: "+reason
 
+
+def work_snack(r,leaves):
+    """Portable, ready as sold, practical serving; not ingredients.
+    A bulk pack of nuts/yogurt can be portioned with minimal effort.
+    Typical portions are estimates, not manufacturer serving declarations.
+    """
+    n=norm(r["name"]); t=r["type"]; w=r.get("weight")
+    r.update(snack=False,shelf=False,snack_portion=None,snack_protein=None,snack_kcal=None,snack_cost=None,snack_storage=None)
+    if not w or w<=0 or r.get("protein_eur") is None or r.get("kcal_eur") is None:return
+    if r.get("protein") is None or r.get("kcal") is None:return
+    if re.search(r"κατεψυγ|frozen|για ψησιμο|για τηγαν|ωμο κοτοπου|raw chicken|cook before",n):return
+    serving=None; storage=None
+    # Prefer the actual individual unit size for wrapped multipacks.
+    multi=re.search(r"(?<!\d)(\d{1,2})\s*[x×χ]\s*(\d+(?:[.,]\d+)?)\s*(g|gr|γρ|ml)\b",n)
+    individual=num(multi[2]) if multi else w
+    if t in ("Peanuts","Almonds","Walnuts","Roasted chickpeas","Mixed nuts","Cashews","Pistachios","Hazelnuts","Pumpkin seeds","Sunflower seeds","Trail mix"):
+        if re.search(r"με κελυφ|με φλουδ|αξεφλουδ|in.shell|unshelled|κριτσιν|χαλβα|μπαρ|βουτυρ|σοκολατ|breadstick|halva|butter",n):return
+        serving=min(60,w);storage="Shelf-stable"
+    elif t in ("Greek yogurt","Yogurt") and r["unit"]=="g":
+        serving=min(250,individual if multi else w);storage="Keep chilled"
+    elif re.search(r"μπαρ|(?:\bbar\b)",n) and (t in ("Protein bars","Cereal bars") or any(x in leaves for x in ("bar cereals",))):
+        if r["unit"]!="g":return
+        if not multi and w>100:return # unknown count: not a single bar
+        if not 20<=individual<=100:return
+        serving=min(w,individual);storage="Shelf-stable"
+    elif re.search(r"πουτιγκ|pudding|skyr|επιδoρπ|επιδορπ",n) and re.search(r"πρωτειν|protein|skyr",n) and r["unit"]=="g":
+        if not 100<=individual<=350:return
+        serving=min(w,individual);storage="Keep chilled"
+    elif r["unit"]=="ml" and (t=="Milk" or re.search(r"κεφιρ|kefir|protein.*(?:drink|shake)|ροφημ.{0,25}πρωτειν",n)):
+        if not 150<=individual<=500:return # not a family-size carton
+        serving=min(w,individual);storage="Check label; keep chilled if required"
+        if re.search(r"\buht\b|μακρασ διαρκειασ",n):storage="Shelf-stable unopened"
+    elif re.search(r"\b(?:jerky|biltong)\b|αποξηραμενο κρεασ",n) and r["unit"]=="g":
+        serving=min(w,60);storage="Check storage label"
+    elif re.search(r"ετοιμ.{0,12}σαντουιτσ|ready.to.eat sandwich",n) and r["unit"]=="g" and 100<=individual<=350:
+        serving=individual;storage="Keep chilled"
+    elif re.search(r"babybel|mini babybel|cheese snack|τυρακι.{0,15}σνακ",n) and r["unit"]=="g":
+        if individual>100:return
+        serving=min(w,individual);storage="Keep chilled"
+    # Not plain bread, cheese blocks, grated cheese, spreads, flour,
+    # oil, raw oats, cooking pitas, or family-size cartons.
+    if serving is None:return
+    p=r["protein"]*serving/100;k=r["kcal"]*serving/100
+    # User's bulk: both macros matter per real-world serving.
+    if p<8 or k<150:return
+    r.update(snack=True,shelf=storage.startswith("Shelf-stable"),snack_portion=round(serving,1),
+             snack_protein=round(p,1),snack_kcal=round(k),snack_cost=round(r["price"]*serving/w,2),snack_storage=storage)
+
+
 def apply(rows,products,categories):
     reasons=collections.Counter()
     groups=collections.Counter()
@@ -52,7 +101,9 @@ def apply(rows,products,categories):
         if cat:r["category"]=cat
         estimated=r["confidence"] in ("Estimate","USDA estimate")
         ranked=r["protein_eur"] is not None or r["kcal_eur"] is not None
-        if not ranked:continue
+        if not ranked:
+            work_snack(r,leaves)
+            continue
         reason=None
         if estimated:
             # Reject ingredient matches in composite foods rather than crediting
@@ -78,6 +129,7 @@ def apply(rows,products,categories):
         else:
             groups[r["type"]]+=1
             r["validation"]="Estimate with corroborated package" if estimated else "Matched nutrition; check exact label"
+        work_snack(r,leaves)
     print("Ranking exclusions",json.dumps(reasons,ensure_ascii=False),flush=True)
     print("Ranked distinct food groups",len(groups),flush=True)
     return dict(reasons)
@@ -90,4 +142,12 @@ def self_test():
     assert canonical({},["frozen green beans"],"White beans")==("Frozen green beans","Vegetables")
     assert canonical({},["lasagne","macarroni"],"abc")==("Pasta","Grains")
     assert canonical({},["breadsticks"],"Sunflower seeds")==("Breadsticks","Snacks")
-    print("Ranking validation tests passed")
+    base={"name":"Greek yogurt 1kg","type":"Greek yogurt","weight":1000,"unit":"g","price":3,"protein":10,"kcal":75,"protein_eur":33,"kcal_eur":250}
+    work_snack(base,["strained yogurt"])
+    assert base["snack"] and base["snack_protein"]==25 and base["snack_kcal"]==188
+    for name,t in (("Gouda grated 300g","Gouda"),("Bread 680g","Bread"),("Peanut butter 350g","Peanut butter"),("Pita bread 820g","Pita bread")):
+        x=dict(base,name=name,type=t);work_snack(x,[]);assert not x["snack"]
+    x=dict(base,name="Roasted peanuts 200g",type="Peanuts",weight=200,protein=25,kcal=590);work_snack(x,[]);assert x["snack"] and x["shelf"]
+    x=dict(base,name="Milk 1L",type="Milk",unit="ml",weight=1000,protein=3.4,kcal=65);work_snack(x,[]);assert not x["snack"]
+    x=dict(base,name="Protein bar 4x50g",type="Protein bars",weight=200,protein=30,kcal=400);work_snack(x,[]);assert x["snack"] and x["snack_portion"]==50
+    print("Ranking and work snack validation tests passed")
