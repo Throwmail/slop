@@ -133,6 +133,7 @@ def build(snap=None):
                         {c["category_id"]:c for c in snap["categories"]["categories"]})
     for r in rows:
         if r["type"]==r["id"]:r["type"]=r["name"]
+    stats["work_snack_products"]=len({r["id"] for r in rows if r["snack"]})
     stats["reference_groups"]=len(reference) if reference_path.exists() else 0
     ranked={r["id"] for r in rows if r["protein_eur"] is not None or r["kcal_eur"] is not None}
     stats["ranked_products"]=len(ranked)
@@ -185,7 +186,7 @@ def build(snap=None):
         for r in sorted(rows,key=lambda x:-(x.get(metric) or 0)):
             if (snack and not r["snack"]) or (r.get(metric) or 0)<=0 or r["type"] in seen:continue
             seen.add(r["type"])
-            result.append({k:r.get(k) for k in ("name","type","shop","price","weight","protein","kcal","protein_eur","kcal_eur","confidence","price_date")})
+            result.append({k:r.get(k) for k in ("name","type","shop","price","weight","protein","kcal","protein_eur","kcal_eur","confidence","price_date","snack_portion","snack_protein","snack_kcal","snack_cost","snack_storage")})
             if len(result)>=15:break
         return result
     for r in rows:
@@ -197,7 +198,10 @@ def build(snap=None):
            "protein":top("protein_eur"),"snacks":top("protein_eur",True),
            "calories":top("kcal_eur"),
            "by_store":{shop:{"discovered":len({r["id"] for r in rows if r["shop"]==shop}),
-                              "protein_ranked":len({r["id"] for r in rows if r["shop"]==shop and (r["protein_eur"] or 0)>0})}
+                              "protein_ranked":len({r["id"] for r in rows if r["shop"]==shop and (r["protein_eur"] or 0)>0}),
+                              "nutrition_matches":len({r["id"] for r in rows if r["shop"]==shop and r["confidence"] in ("Barcode","Exact name","Brand + tokens","Reviewed label")}),
+                              "retailer_reviewed_labels":len({r["id"] for r in rows if r["shop"]==shop and r["confidence"]=="Reviewed label"}),
+                              "work_snacks":len({r["id"] for r in rows if r["shop"]==shop and r["snack"]})}
                        for shop in ("Sklavenitis","Lidl","AB")}}
     atomic(STATE/"quality-audit.json",json.dumps(audit,ensure_ascii=False,indent=2).encode())
     print("Top protein groups:",json.dumps(audit["protein"],ensure_ascii=False),flush=True)
