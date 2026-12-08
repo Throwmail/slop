@@ -1224,5 +1224,28 @@
     "checked_at": "2026-12-08",
     "discount": false,
     "storage": "Keep chilled"
+  },
+  {
+    "id": "4056489381877",
+    "name": "Lidl Κοτόπουλο Σνίτσελ 470g",
+    "type": "Breaded chicken",
+    "category": "Meat",
+    "shop": "Lidl",
+    "weight": 470,
+    "unit": "g",
+    "price": 4.15,
+    "unit_price": 8.83,
+    "protein": 15.2,
+    "kcal": 199,
+    "barcode": "4056489381877",
+    "evidence_kind": "barcode_linked",
+    "price_source": "https://goodcart.gr/p/4056489381877",
+    "label_source": "https://goodcart.gr/p/4056489381877",
+    "price_date": "2026-12-06",
+    "checked_at": "2026-12-08",
+    "discount": false,
+    "storage": "Keep chilled",
+    "preparation": "Prepare according to pack instructions",
+    "nutrition_provenance": "Label via Open Food Facts"
   }
 ]
