@@ -1,15 +1,15 @@
 {
   "date": "2026-11-18",
-  "generated": "2026-12-08T14:16:45+00:00",
+  "generated": "2026-12-08T14:18:25+00:00",
   "stats": {
     "source_total": 10334,
     "store_products": 7623,
-    "food_candidates": 5236,
-    "ranked_products": 1564,
-    "matched_products": 68,
+    "food_candidates": 5240,
+    "ranked_products": 1568,
+    "matched_products": 73,
     "estimated_products": 1622,
     "unranked_products": 3672,
-    "reviewed_label_products": 34,
+    "reviewed_label_products": 39,
     "photo_review_candidates": 5183,
     "ranking_exclusions": {
       "Keyword-only nutrition not supported by product taxonomy": 109,
@@ -17,12 +17,12 @@
       "Package quantity not independently corroborated by product title": 30,
       "Nut or seed ingredient mistaken for whole food": 2
     },
-    "individual_price_checks": 34,
-    "work_snack_products": 92,
+    "individual_price_checks": 39,
+    "work_snack_products": 104,
     "reference_groups": 68,
     "usda_estimated_products": 1380,
     "candidate_review_products": 325,
-    "ranked_matched_products": 67,
+    "ranked_matched_products": 72,
     "nutrition_database_status": "Loaded",
     "nutrition_index_records": 17974,
     "nutrition_index_imported_at": "2026-12-08T12:25:56+00:00"
@@ -407,6 +407,24 @@
       "snack_kcal": 258,
       "snack_cost": 0.84,
       "snack_storage": "Check label; keep chilled if required"
+    },
+    {
+      "name": "MY ALL NATURAL Cottage 5% Λιπαρά 200g",
+      "type": "Cottage cheese",
+      "shop": "Sklavenitis",
+      "price": 1.36,
+      "weight": 200.0,
+      "protein": 11.12,
+      "kcal": 98.0,
+      "protein_eur": 16.353,
+      "kcal_eur": 144.118,
+      "confidence": "USDA estimate",
+      "price_date": "2026-11-18T00:00:00",
+      "snack_portion": 200.0,
+      "snack_protein": 22.2,
+      "snack_kcal": 196,
+      "snack_cost": 1.36,
+      "snack_storage": "Keep chilled"
     },
     {
       "name": "ΔΕΛΤΑ Vitaline Protein Ρόφημα Γάλακτος με γεύση Σοκολάτα Χωρίς λακτόζη 330ml",
@@ -935,6 +953,24 @@
       "snack_storage": null
     },
     {
+      "name": "ΜΑΡΑΤΑ Φιστικοβούτυρο Απαλό 350g",
+      "type": "Peanut butter",
+      "shop": "Sklavenitis",
+      "price": 2.45,
+      "weight": 350,
+      "protein": 26,
+      "kcal": 662,
+      "protein_eur": 37.143,
+      "kcal_eur": 945.714,
+      "confidence": "Reviewed label",
+      "price_date": "2026-12-07",
+      "snack_portion": null,
+      "snack_protein": null,
+      "snack_kcal": null,
+      "snack_cost": null,
+      "snack_storage": null
+    },
+    {
       "name": "ΣΚΛΑΒΕΝΙΤΗΣ Στραγάλια Ψημένα Αφράτα Εισαγωγής 200g",
       "type": "Roasted chickpeas",
       "shop": "Sklavenitis",
@@ -1005,24 +1041,6 @@
       "snack_kcal": 112,
       "snack_cost": 0.46,
       "snack_storage": "Keep chilled"
-    },
-    {
-      "name": "EMMA Μείγμα Πόριτζ Πρωτείνης με Σοκολάτα 60g",
-      "type": "Protein porridge",
-      "shop": "AB",
-      "price": 0.95,
-      "weight": 60,
-      "protein": 27,
-      "kcal": 382,
-      "protein_eur": 17.053,
-      "kcal_eur": 241.263,
-      "confidence": "Reviewed label",
-      "price_date": null,
-      "snack_portion": null,
-      "snack_protein": null,
-      "snack_kcal": null,
-      "snack_cost": null,
-      "snack_storage": null
     }
   ],
   "confirmed_snacks": [
@@ -1114,6 +1132,24 @@
       "snack_protein": 8.4,
       "snack_kcal": 112,
       "snack_cost": 0.46,
+      "snack_storage": "Keep chilled"
+    },
+    {
+      "name": "Cottage MY ALL NATURAL High Protein 200g",
+      "type": "Cottage cheese",
+      "shop": "Sklavenitis",
+      "price": 1.8,
+      "weight": 200,
+      "protein": 14,
+      "kcal": 92,
+      "protein_eur": 15.556,
+      "kcal_eur": 102.222,
+      "confidence": "Reviewed label",
+      "price_date": "2026-12-07",
+      "snack_portion": 200,
+      "snack_protein": 28.0,
+      "snack_kcal": 184,
+      "snack_cost": 1.8,
       "snack_storage": "Keep chilled"
     },
     {
@@ -1353,6 +1389,24 @@
       "snack_storage": null
     },
     {
+      "name": "ΜΑΡΑΤΑ Φιστικοβούτυρο Απαλό 350g",
+      "type": "Peanut butter",
+      "shop": "Sklavenitis",
+      "price": 2.45,
+      "weight": 350,
+      "protein": 26,
+      "kcal": 662,
+      "protein_eur": 37.143,
+      "kcal_eur": 945.714,
+      "confidence": "Reviewed label",
+      "price_date": "2026-12-07",
+      "snack_portion": null,
+      "snack_protein": null,
+      "snack_kcal": null,
+      "snack_cost": null,
+      "snack_storage": null
+    },
+    {
       "name": "ΣΚΛΑΒΕΝΙΤΗΣ Στραγάλια Ψημένα Αφράτα Εισαγωγής 200g",
       "type": "Roasted chickpeas",
       "shop": "Sklavenitis",
@@ -1441,47 +1495,29 @@
       "snack_kcal": 167,
       "snack_cost": 0.66,
       "snack_storage": "Shelf-stable"
-    },
-    {
-      "name": "ΜΑΡΑΤΑ Γιαούρτι Στραγγιστό 2% 1kg",
-      "type": "Greek yogurt",
-      "shop": "Sklavenitis",
-      "price": 2.7,
-      "weight": 1000,
-      "protein": 8,
-      "kcal": 66,
-      "protein_eur": 29.63,
-      "kcal_eur": 244.444,
-      "confidence": "Reviewed label",
-      "price_date": "2026-12-06",
-      "snack_portion": 250,
-      "snack_protein": 20.0,
-      "snack_kcal": 165,
-      "snack_cost": 0.68,
-      "snack_storage": "Keep chilled"
     }
   ],
   "by_store": {
     "Sklavenitis": {
-      "discovered": 4141,
-      "protein_ranked": 1115,
-      "nutrition_matches": 61,
-      "retailer_reviewed_labels": 29,
-      "work_snacks": 82
+      "discovered": 4145,
+      "protein_ranked": 1119,
+      "nutrition_matches": 66,
+      "retailer_reviewed_labels": 34,
+      "work_snacks": 94
     },
     "Lidl": {
       "discovered": 810,
       "protein_ranked": 221,
       "nutrition_matches": 5,
       "retailer_reviewed_labels": 0,
-      "work_snacks": 17
+      "work_snacks": 18
     },
     "AB": {
       "discovered": 3253,
       "protein_ranked": 850,
       "nutrition_matches": 25,
       "retailer_reviewed_labels": 5,
-      "work_snacks": 51
+      "work_snacks": 57
     }
   }
 }
