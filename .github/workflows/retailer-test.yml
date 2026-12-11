@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'sklavenitis_pilot.py'
+      - 'snapshot_import.py'
+      - 'site/bulk-capture.js'
       - '.github/workflows/retailer-test.yml'
 permissions:
   contents: read
@@ -15,3 +17,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 sklavenitis_pilot.py test
+      - run: python3 snapshot_import.py --test
+      - run: node --check site/bulk-capture.js
