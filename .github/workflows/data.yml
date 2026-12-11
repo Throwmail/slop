@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: '35 5 * * *'
   workflow_run:
-    workflows: ["Import Greek nutrition index", "Collect Sklavenitis catalogue"]
+    workflows: ["Import Greek nutrition index", "Collect Sklavenitis catalogue", "Import historical retailer archive"]
     types: [completed]
     branches: [main]
   push:
