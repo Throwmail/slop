@@ -16,7 +16,7 @@ permissions:
   id-token: write
 concurrency:
   group: budget-bulk-pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   publish:
     if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
@@ -37,9 +37,9 @@ jobs:
           if git cat-file -e FETCH_HEAD:ocr-review.json 2>/dev/null; then git show FETCH_HEAD:ocr-review.json > site/ocr-review.json; else echo "{}" > site/ocr-review.json; fi
           python -c 'import json; d=json.load(open("site/products.json")); assert d["rows"] and d["stats"]["ranked_products"] > 0'
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
       - name: Deploy
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
