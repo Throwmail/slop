@@ -1,15 +1,15 @@
 {
   "date": "2026-11-18",
-  "generated": "2026-12-11T10:48:54+00:00",
+  "generated": "2026-12-11T10:53:54+00:00",
   "stats": {
     "source_total": 10334,
     "store_products": 7623,
-    "food_candidates": 5321,
-    "ranked_products": 1661,
-    "matched_products": 185,
+    "food_candidates": 5322,
+    "ranked_products": 1662,
+    "matched_products": 188,
     "estimated_products": 1610,
     "unranked_products": 3660,
-    "reviewed_label_products": 79,
+    "reviewed_label_products": 83,
     "photo_review_candidates": 5183,
     "ranking_exclusions": {
       "Keyword-only nutrition not supported by product taxonomy": 109,
@@ -38,15 +38,15 @@
       "reason": "HTTP 403; stopping requests"
     },
     "retailer_last_run": "2026-12-08",
-    "individual_price_checks": 146,
+    "individual_price_checks": 150,
     "barcode_linked_products": 11,
     "direct_retailer_products": 66,
-    "non_estimated_ranked": 156,
-    "work_snack_products": 128,
+    "non_estimated_ranked": 160,
+    "work_snack_products": 129,
     "reference_groups": 68,
     "usda_estimated_products": 1371,
     "candidate_review_products": 0,
-    "ranked_matched_products": 184,
+    "ranked_matched_products": 187,
     "nutrition_database_status": "Loaded",
     "nutrition_index_records": 17974,
     "nutrition_index_imported_at": "2026-12-08T12:25:56+00:00"
@@ -1685,12 +1685,12 @@
   ],
   "by_store": {
     "Sklavenitis": {
-      "discovered": 4217,
-      "protein_ranked": 1198,
-      "nutrition_matches": 169,
-      "retailer_reviewed_labels": 74,
+      "discovered": 4218,
+      "protein_ranked": 1199,
+      "nutrition_matches": 172,
+      "retailer_reviewed_labels": 78,
       "barcode_linked_labels": 2,
-      "work_snacks": 112
+      "work_snacks": 113
     },
     "Lidl": {
       "discovered": 817,
@@ -1925,21 +1925,6 @@
       "name": "ΟΛΥΜΠΟΣ Γιαούρτι Στραγγιστό 2% 1kg",
       "type": "Greek yogurt",
       "shop": "Lidl",
-      "price": 4.95,
-      "price_date": "2026-11-18T00:00:00",
-      "weight": 1000.0,
-      "unit": "g",
-      "protein": 9.5,
-      "kcal": 72.0,
-      "protein_eur": 19.192,
-      "barcode": "5202178002199",
-      "confidence": "Brand + tokens"
-    },
-    {
-      "id": "9d7e322f23f54e5d846f9114d7ca0bcd",
-      "name": "ΟΛΥΜΠΟΣ Γιαούρτι Στραγγιστό 2% 1kg",
-      "type": "Greek yogurt",
-      "shop": "Sklavenitis",
       "price": 4.95,
       "price_date": "2026-11-18T00:00:00",
       "weight": 1000.0,
