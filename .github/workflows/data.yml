@@ -20,6 +20,8 @@ on:
       - 'nutrition_registry.py'
       - 'retailer_nutrition_checks.json'
       - 'shopping_checks.json'
+      - 'browser-captures/**'
+      - 'snapshot_import.py'
       - 'reviewed_labels.json'
       - '.github/workflows/data.yml'
 permissions:
