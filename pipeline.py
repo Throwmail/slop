@@ -241,6 +241,8 @@ if __name__=="__main__":
         rank_test()
         from retailer_merge import self_test as retail_test
         retail_test()
+        from snapshot_import import self_test as snapshot_test
+        snapshot_test()
         assert package(None,None,"500 g")== (500,"g")
         assert package(None,None,"2 x 500 g")== (None,None)
         assert package("0.5","l","")== (500,"ml")
