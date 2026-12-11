@@ -16,7 +16,7 @@ def get(url,limit=10_000_000,headers=None):
         if len(b)>limit:raise ValueError("Response too large")
         return b,r.status
 def query(crawl,prefix):
-    q=urllib.parse.urlencode({"url":prefix,"output":"json","filter":["status:200","mime:text/html"],"collapse":"urlkey"},doseq=True)
+    q=urllib.parse.urlencode({"url":prefix,"matchType":"domain","output":"json","filter":["status:200"],"collapse":"urlkey","pageSize":"3","page":"0"},doseq=True)
     b,_=get("https://index.commoncrawl.org/"+crawl+"-index?"+q,18_000_000)
     return [json.loads(l) for l in b.splitlines() if l.strip()]
 def is_product(u):
@@ -44,8 +44,8 @@ def capture(r):
 def main():
     report={"queries":[],"captures":[],"candidate_count":0}
     candidates={}
-    for crawl in ("CC-MAIN-2026-47","CC-MAIN-2026-43","CC-MAIN-2026-39"):
-        for prefix in ("www.sklavenitis.gr/katigories/*","www.sklavenitis.gr/en/katigories/*"):
+    for crawl in ("CC-MAIN-2026-47","CC-MAIN-2026-39","CC-MAIN-2026-30","CC-MAIN-2025-47"):
+        for prefix in ("sklavenitis.gr",):
             try:
                 rows=query(crawl,prefix)
                 product=[r for r in rows if is_product(r["url"])]
