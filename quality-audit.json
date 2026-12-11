@@ -1,15 +1,15 @@
 {
   "date": "2026-11-18",
-  "generated": "2026-12-11T10:30:08+00:00",
+  "generated": "2026-12-11T10:31:05+00:00",
   "stats": {
     "source_total": 10334,
     "store_products": 7623,
-    "food_candidates": 5267,
-    "ranked_products": 1598,
-    "matched_products": 116,
+    "food_candidates": 5270,
+    "ranked_products": 1601,
+    "matched_products": 119,
     "estimated_products": 1611,
     "unranked_products": 3669,
-    "reviewed_label_products": 76,
+    "reviewed_label_products": 79,
     "photo_review_candidates": 5183,
     "ranking_exclusions": {
       "Keyword-only nutrition not supported by product taxonomy": 109,
@@ -32,15 +32,15 @@
       "reason": "HTTP 403; stopping requests"
     },
     "retailer_last_run": "2026-12-08",
-    "individual_price_checks": 74,
+    "individual_price_checks": 77,
     "barcode_linked_products": 11,
     "direct_retailer_products": 0,
-    "non_estimated_ranked": 87,
-    "work_snack_products": 117,
+    "non_estimated_ranked": 90,
+    "work_snack_products": 119,
     "reference_groups": 68,
     "usda_estimated_products": 1372,
     "candidate_review_products": 324,
-    "ranked_matched_products": 115,
+    "ranked_matched_products": 118,
     "nutrition_database_status": "Loaded",
     "nutrition_index_records": 17974,
     "nutrition_index_imported_at": "2026-12-08T12:25:56+00:00"
@@ -532,6 +532,24 @@
       "snack_protein": 14.1,
       "snack_kcal": 353,
       "snack_cost": 1.17,
+      "snack_storage": "Shelf-stable"
+    },
+    {
+      "name": "ΣΚΛΑΒΕΝΙΤΗΣ Καρύδια Ψίχα Εισαγωγής 200g",
+      "type": "Walnuts",
+      "shop": "Sklavenitis",
+      "price": 3.2,
+      "weight": 200,
+      "protein": 19,
+      "kcal": 671,
+      "protein_eur": 11.875,
+      "kcal_eur": 419.375,
+      "confidence": "Reviewed label",
+      "price_date": "2026-12-07",
+      "snack_portion": 60,
+      "snack_protein": 11.4,
+      "snack_kcal": 403,
+      "snack_cost": 0.96,
       "snack_storage": "Shelf-stable"
     },
     {
@@ -1297,6 +1315,24 @@
       "snack_storage": "Shelf-stable"
     },
     {
+      "name": "ΣΚΛΑΒΕΝΙΤΗΣ Καρύδια Ψίχα Εισαγωγής 200g",
+      "type": "Walnuts",
+      "shop": "Sklavenitis",
+      "price": 3.2,
+      "weight": 200,
+      "protein": 19,
+      "kcal": 671,
+      "protein_eur": 11.875,
+      "kcal_eur": 419.375,
+      "confidence": "Reviewed label",
+      "price_date": "2026-12-07",
+      "snack_portion": 60,
+      "snack_protein": 11.4,
+      "snack_kcal": 403,
+      "snack_cost": 0.96,
+      "snack_storage": "Shelf-stable"
+    },
+    {
       "name": "DIMFIL Bio Farma Κάσιους Ωμό Βιολογικό Χωρίς αλάτι 200g",
       "type": "Cashews",
       "shop": "Sklavenitis",
@@ -1589,12 +1625,12 @@
   ],
   "by_store": {
     "Sklavenitis": {
-      "discovered": 4163,
-      "protein_ranked": 1140,
-      "nutrition_matches": 100,
-      "retailer_reviewed_labels": 71,
+      "discovered": 4166,
+      "protein_ranked": 1143,
+      "nutrition_matches": 103,
+      "retailer_reviewed_labels": 74,
       "barcode_linked_labels": 2,
-      "work_snacks": 101
+      "work_snacks": 103
     },
     "Lidl": {
       "discovered": 817,
