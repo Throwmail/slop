@@ -34,6 +34,7 @@ def parse_capture(c):
     if date>dt.date.today():raise ValueError("Future observation date")
     return dict(id=ids[0],name=name,shop="Sklavenitis",weight=w,unit=unit,price=price,protein=n["protein"],kcal=n["kcal"],price_date=str(date),checked_at=str(date),price_source=c["url"],label_source=c["url"],discount=False,evidence_kind="browser_snapshot",price_age_note="Price displayed on user-captured retailer page; location may affect availability",type="Needs category review",category="Unclassified")
 def process(records):
+    if isinstance(records,dict) and records.get("format")=="budget-bulk-browser-captures-v2":records=records["captures"]
     if isinstance(records,dict):records=[records]
     if not isinstance(records,list):raise ValueError("Expected array of captures")
     accepted={};review=[]
@@ -54,6 +55,7 @@ def self_test():
     r=parse_capture(c);assert r["id"]=="1222792" and r["protein"]==10 and r["kcal"]==276 and r["price"]==1.47
     for change in ({"prices":["1,47 €/τεμ.","9 €/κιλό"]},{"codes":["1222792","1222793"]},{"unavailable":True},{"tables":[]},{"weight_warning":True}):
         assert process([{**c,**change}])["review"]
+    assert len(process({"format":"budget-bulk-browser-captures-v2","captures":[c]})["accepted"])==1
     print("Offline capture tests passed")
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("input",nargs="?");p.add_argument("--output",default="snapshot-candidates.json");p.add_argument("--test",action="store_true");a=p.parse_args()
