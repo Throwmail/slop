@@ -8,8 +8,9 @@ from build_data import norm,weight,num
 from ranking_validation import work_snack
 def identity(n,w,u):
     return (re.sub(r"[\W_]+","",norm(n)),round(w or 0,3),u)
-def merge(rows,products):
+def merge(rows,products,extra_entries=None):
     entries=json.loads(pathlib.Path("shopping_checks.json").read_text(encoding="utf-8"))
+    if extra_entries:entries.extend(extra_entries)
     index={}
     for pid,p in products.items():
         w,u=weight(p)
@@ -23,6 +24,7 @@ def merge(rows,products):
         if e["price_date"]:datetime.date.fromisoformat(e["price_date"])
         datetime.date.fromisoformat(e["checked_at"])
         linked=e.get("evidence_kind")=="barcode_linked"
+        browser=e.get("evidence_kind")=="browser_snapshot"
         if linked:
             code=e.get("barcode","")
             assert re.fullmatch(r"\d{8}|\d{12,14}",code)
@@ -35,6 +37,7 @@ def merge(rows,products):
         pid=exact[0] if len(exact)==1 else "checked:"+e["shop"]+":"+e["id"]
         existing=[r for r in rows if r["id"]==pid and r["shop"]==e["shop"]]
         latest=max(existing,key=lambda r:r.get("price_date") or "",default=None)
+        if browser and latest and latest.get("confidence") in ("Reviewed label","Retailer declaration") and (latest.get("checked_at") or "")>e["checked_at"]:continue
         price=e["price"];date=e["price_date"];source=e["price_source"];discount=e["discount"]
         if latest and (latest.get("price_date") or "")[:10]>(date or ""):
             price=latest["price"];date=latest["price_date"];source=None;discount=latest["discount"]
@@ -46,7 +49,7 @@ def merge(rows,products):
         row=dict(id=pid,name=e["name"],type=e["type"],category=e["category"],shop=e["shop"],price=price,
             weight=w,unit=e["unit"],protein=p,kcal=k,protein_eur=round(p*w/100/price,3),
             kcal_eur=round(k*w/100/price,3),cost30=round(30*price/(p*w/100),3) if p else None,
-            confidence="Barcode-linked label" if linked else "Reviewed label",barcode=e.get("barcode"),note=("Barcode-linked community label via GoodCart; not independently inspected. " if linked else "Individually checked declaration. ")+"Price is an indexed observation, not live stock",
+            confidence="Barcode-linked label" if linked else "Retailer declaration" if browser else "Reviewed label",barcode=e.get("barcode"),note=("Barcode-linked community label via GoodCart; not independently inspected. " if linked else "User-captured retailer declaration; automatically validated. " if browser else "Individually checked declaration. ")+("Price observed on retailer page; local stock not guaranteed" if browser else "Price is an indexed observation, not live stock"),
             discount=discount,price_date=date,price_source=source,price_age_note=e.get("price_age_note") if source else None,checked_at=e["checked_at"],images=[],
             label_source=e["label_source"],needs_label=False,validation="Barcode-linked product declaration" if linked else "Product-specific declaration")
         if e.get("weight_basis")=="drained":
