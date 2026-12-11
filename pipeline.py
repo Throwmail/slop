@@ -155,7 +155,31 @@ def build(snap=None):
     captured=[e for e in unique_captures.values() if (e["id"],e["checked_at"]) not in conflicts]
     stats["browser_capture_validated"]=len(captured)
     stats["browser_capture_review"]=capture_review+len(conflicts)
-    added,checked=merge_checks(rows,raw,captured)
+    # Historical captures remain separately dated; only validated observations
+    # from the matching public archive response are eligible.
+    archived=[]
+    ap=STATE/"archive-observations.json"
+    if ap.exists():
+        report=json.loads(ap.read_text())
+        candidates={}
+        conflicts=set()
+        for e in report.get("accepted",[]):
+            if e.get("evidence_kind")!="archive_snapshot" or not e.get("archive_evidence"):continue
+            key=e["id"]
+            old=candidates.get(key)
+            if old and old["checked_at"]==e["checked_at"] and any(old[k]!=e[k] for k in ("name","weight","unit","price","protein","kcal")):
+                conflicts.add((key,e["checked_at"]))
+            if not old or e["checked_at"]>=old["checked_at"]:candidates[key]=e
+        for e in candidates.values():
+            if (e["id"],e["checked_at"]) in conflicts:continue
+            typ,cat=classify_url({"source_url":e["label_source"],"name":e["name"]})
+            e.update(type=typ,category=cat)
+            archived.append(e)
+        stats["archive_review"]=len(report.get("review",[]))
+        stats["archive_network_errors"]=len(report.get("network_errors",[]))
+    stats["archive_validated"]=len(archived)
+    added,checked=merge_checks(rows,raw,archived+captured)
+    stats["archive_ranked_products"]=len({r["id"] for r in rows if r.get("archive_evidence")})
     from nutrition_registry import apply as apply_registry
     stats.update(apply_registry(rows,raw))
     from retailer_merge import merge_retailer
