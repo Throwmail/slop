@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/archive-probe.yml'
+      - 'archive_probe.py'
 permissions:
   contents: write
 concurrency:
