@@ -1,0 +1,37 @@
+{
+  "queries": [
+    {
+      "crawl": "CC-MAIN-2026-47",
+      "prefix": "www.sklavenitis.gr/katigories/*",
+      "http": 404
+    },
+    {
+      "crawl": "CC-MAIN-2026-47",
+      "prefix": "www.sklavenitis.gr/en/katigories/*",
+      "http": 404
+    },
+    {
+      "crawl": "CC-MAIN-2026-43",
+      "prefix": "www.sklavenitis.gr/katigories/*",
+      "http": 404
+    },
+    {
+      "crawl": "CC-MAIN-2026-43",
+      "prefix": "www.sklavenitis.gr/en/katigories/*",
+      "http": 404
+    },
+    {
+      "crawl": "CC-MAIN-2026-39",
+      "prefix": "www.sklavenitis.gr/katigories/*",
+      "http": 404
+    },
+    {
+      "crawl": "CC-MAIN-2026-39",
+      "prefix": "www.sklavenitis.gr/en/katigories/*",
+      "http": 404
+    }
+  ],
+  "captures": [],
+  "candidate_count": 0,
+  "candidate_records": []
+}
