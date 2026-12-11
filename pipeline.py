@@ -133,7 +133,29 @@ def build(snap=None):
                         {c["category_id"]:c for c in snap["categories"]["categories"]})
     raw={str(p["id"]):p for p in snap["products"]}
     from shopping_checks import merge as merge_checks
-    added,checked=merge_checks(rows,raw)
+    # A user-provided catalogue export is parsed offline; only successful
+    # evidence validation produces an eligible product declaration.
+    from snapshot_import import process as validate_capture
+    from retailer_merge import classify_url
+    captured=[]; capture_review=0
+    for path in sorted(pathlib.Path("browser-captures").glob("*.json")):
+        result=validate_capture(json.loads(path.read_text(encoding="utf-8")))
+        capture_review+=len(result["review"])
+        for entry in result["accepted"]:
+            typ,cat=classify_url({"source_url":entry["label_source"],"name":entry["name"]})
+            entry.update(type=typ,category=cat)
+            captured.append(entry)
+    # Resolve duplicates across separate capture batches, before publication.
+    unique_captures={}; conflicts=set()
+    for e in sorted(captured,key=lambda x:(x["checked_at"],x["id"])):
+        old=unique_captures.get(e["id"])
+        if old and old["checked_at"]==e["checked_at"] and any(old[k]!=e[k] for k in ("name","weight","unit","price","protein","kcal")):
+            conflicts.add((e["id"],e["checked_at"]))
+        unique_captures[e["id"]]=e
+    captured=[e for e in unique_captures.values() if (e["id"],e["checked_at"]) not in conflicts]
+    stats["browser_capture_validated"]=len(captured)
+    stats["browser_capture_review"]=capture_review+len(conflicts)
+    added,checked=merge_checks(rows,raw,captured)
     from nutrition_registry import apply as apply_registry
     stats.update(apply_registry(rows,raw))
     from retailer_merge import merge_retailer
