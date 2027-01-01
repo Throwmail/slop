@@ -1,6 +1,6 @@
 {
   "date": "2026-11-18",
-  "generated": "2026-12-31T08:59:28+00:00",
+  "generated": "2027-01-01T04:07:39+00:00",
   "stats": {
     "source_total": 10334,
     "store_products": 7623,
@@ -48,8 +48,8 @@
     "candidate_review_products": 0,
     "ranked_matched_products": 187,
     "nutrition_database_status": "Loaded",
-    "nutrition_index_records": 17974,
-    "nutrition_index_imported_at": "2026-12-08T12:25:56+00:00"
+    "nutrition_index_records": 18175,
+    "nutrition_index_imported_at": "2027-01-01T04:07:18+00:00"
   },
   "protein": [
     {
